@@ -1,5 +1,5 @@
 # Forest Ash Theme — Warp Terminal
-# Generated: 2026-07-19
+# Generated: 2026-12-16
 # Usage: save as  ~/.warp/themes/forest-ash.yaml
 #        then in Warp: Settings → Appearance → Themes → forest-ash
 
@@ -10,8 +10,8 @@ foreground: "#DADDED"
 details: "darker"
 terminal_colors:
   normal:
-    black:   "#171E2C"
-    red:     "#CA8AA4"
+    black:   "#25272F"
+    red:     "#CF8EA8"
     green:   "#90C4AA"
     yellow:  "#C7B97F"
     blue:    "#8EA9E1"
@@ -19,11 +19,11 @@ terminal_colors:
     cyan:    "#8CC5D8"
     white:   "#DADDED"
   bright:
-    black:   "#4F545F"
-    red:     "#D6A4B8"
-    green:   "#A8D1BD"
-    yellow:  "#D3C89B"
-    blue:    "#A7BCE8"
-    magenta: "#C7B2E5"
-    cyan:    "#A5D2E1"
-    white:   "#DDE0EE"
+    black:   "#656873"
+    red:     "#E0ABC0"
+    green:   "#AAD8C1"
+    yellow:  "#D9CD9B"
+    blue:    "#AFC4EE"
+    magenta: "#D0BCEC"
+    cyan:    "#ABD8E7"
+    white:   "#EBECF5"

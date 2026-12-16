@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.6.0] - 2026-12-16
+
+### New Features
+
+- Redesigned all three left sidebar views (Theme Preview, Active Palette,
+  Custom Themes) with an Android 16 Material 3 Expressive look: tonal cards,
+  pill search, filter chips, showcase/compact density, and snackbar feedback.
+- Sidebar previews are now live VS Code 2026 December mini shell windows
+  (Command Center, Activity Bar, seamless tabs, Status Bar).
+- Active Palette covers all 717 workbench tokens with HEX/RGB/HSL switching
+  and category filters; Custom Themes shows real saved colors.
+- Theme Studio preview now mirrors the VS Code 2026 shell with an Agent Chat
+  sidebar, plus new Command Center and Chat inspector groups.
+- Theme generator and all built-in themes now include the VS Code 2026 shell
+  keys (commandCenter, chat, sticky scroll, scmGraph, multiDiffEditor, etc.).
+
+### Bug Fixes
+
+- Fixed corrupted and low-contrast colors across all 21 built-in themes
+  (leftover Monokai values, neon shadows, broken light-theme terminals, and
+  invisible buttons, badges, and scrollbars). All pass the WCAG quality audit.
+- Fixed generator light-mode ANSI white contrast and transparent focus rings.
+- Fixed exporters emitting malformed 8/10-digit hex colors; regenerated exports.
+- Fixed unserialized package.json patching and missing awaits when
+  duplicating custom themes, and alpha blending in the accessibility report.
+
 ## [1.5.3] - 2026-11-06
 
 ### New Features

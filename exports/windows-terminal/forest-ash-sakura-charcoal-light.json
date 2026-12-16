@@ -1,5 +1,5 @@
 // Forest Ash Theme — Windows Terminal Color Scheme
-// Generated: 2026-07-19
+// Generated: 2026-12-16
 // Usage:
 //   1. Open Windows Terminal Settings (Ctrl+,)
 //   2. Click "Open JSON file" at bottom left
@@ -14,25 +14,25 @@
     {
         "name": "Forest Ash Sakura Charcoal Light",
         "background": "#F8F6F8",
-        "foreground": "#412F39",
-        "cursorColor": "#412F39",
-        "selectionBackground": "#DDC5D1",
-        "black": "#6A7549",
-        "red": "#A63A50",
-        "green": "#397F4E",
-        "yellow": "#A37C33",
-        "blue": "#3C629A",
-        "purple": "#81469B",
-        "cyan": "#41878B",
-        "white": "#6C7BB7",
-        "brightBlack": "#785117",
-        "brightRed": "#C9405B",
-        "brightGreen": "#41AA60",
-        "brightYellow": "#CC9733",
-        "brightBlue": "#1CDF5B",
-        "brightPurple": "#9F55BE",
-        "brightCyan": "#47B1B8",
-        "brightWhite": "#FE31F6"
+        "foreground": "#3E2C36",
+        "cursorColor": "#8E2D5B",
+        "selectionBackground": "#E1CAD6",
+        "black": "#353C42",
+        "red": "#B0344B",
+        "green": "#287243",
+        "yellow": "#8A6514",
+        "blue": "#30568F",
+        "purple": "#783E94",
+        "cyan": "#257075",
+        "white": "#5A636B",
+        "brightBlack": "#5C666E",
+        "brightRed": "#A6243C",
+        "brightGreen": "#1B6636",
+        "brightYellow": "#7A570A",
+        "brightBlue": "#214984",
+        "brightPurple": "#6D2D8B",
+        "brightCyan": "#186368",
+        "brightWhite": "#454E56"
     }
   ]
 }

@@ -1,5 +1,5 @@
 // Forest Ash Theme — Windows Terminal Color Scheme
-// Generated: 2026-07-19
+// Generated: 2026-12-16
 // Usage:
 //   1. Open Windows Terminal Settings (Ctrl+,)
 //   2. Click "Open JSON file" at bottom left
@@ -14,25 +14,25 @@
     {
         "name": "Forest Ash Aizome Dusk Light",
         "background": "#F5F7F9",
-        "foreground": "#25374B",
-        "cursorColor": "#25374B",
-        "selectionBackground": "#BECEE4",
-        "black": "#3A4044",
-        "red": "#A63A52",
-        "green": "#397F5C",
-        "yellow": "#A38633",
-        "blue": "#3C669A",
-        "purple": "#5E469B",
-        "cyan": "#417C8B",
-        "white": "#E9EDF1",
-        "brightBlack": "#60686E",
-        "brightRed": "#C9405F",
-        "brightGreen": "#41AA75",
-        "brightYellow": "#CCA533",
-        "brightBlue": "#417BC3",
-        "brightPurple": "#7455BE",
-        "brightCyan": "#47A1B8",
-        "brightWhite": "#F7FAFD"
+        "foreground": "#243548",
+        "cursorColor": "#2B548E",
+        "selectionBackground": "#C9D3E2",
+        "black": "#353C42",
+        "red": "#AE344B",
+        "green": "#27724E",
+        "yellow": "#8A6814",
+        "blue": "#2E5B91",
+        "purple": "#5B4094",
+        "cyan": "#256D7E",
+        "white": "#5A636B",
+        "brightBlack": "#5C666E",
+        "brightRed": "#A4243C",
+        "brightGreen": "#1A6541",
+        "brightYellow": "#7A5A0A",
+        "brightBlue": "#204E86",
+        "brightPurple": "#4D2F8C",
+        "brightCyan": "#186071",
+        "brightWhite": "#454E56"
     }
   ]
 }

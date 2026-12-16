@@ -1,5 +1,5 @@
 // Forest Ash Theme — Windows Terminal Color Scheme
-// Generated: 2026-07-19
+// Generated: 2026-12-16
 // Usage:
 //   1. Open Windows Terminal Settings (Ctrl+,)
 //   2. Click "Open JSON file" at bottom left
@@ -14,25 +14,25 @@
     {
         "name": "Forest Ash Sumi Moon Light",
         "background": "#F6F6F8",
-        "foreground": "#353041",
-        "cursorColor": "#353041",
-        "selectionBackground": "#CAC5DE",
-        "black": "#342EC6",
-        "red": "#A63A62",
-        "green": "#397F57",
-        "yellow": "#A38133",
-        "blue": "#3C5E9A",
-        "purple": "#6B469B",
-        "cyan": "#417B8B",
-        "white": "#23388A",
-        "brightBlack": "#295BCD",
-        "brightRed": "#C94073",
-        "brightGreen": "#41AA6E",
-        "brightYellow": "#CC9D33",
-        "brightBlue": "#4170C3",
-        "brightPurple": "#8355BE",
-        "brightCyan": "#479FB8",
-        "brightWhite": "#DD5080"
+        "foreground": "#332E3F",
+        "cursorColor": "#563B8E",
+        "selectionBackground": "#D3CDE1",
+        "black": "#353C42",
+        "red": "#AE345B",
+        "green": "#28724B",
+        "yellow": "#8A6714",
+        "blue": "#30548F",
+        "purple": "#693E96",
+        "cyan": "#276B7E",
+        "white": "#5A636B",
+        "brightBlack": "#5C666E",
+        "brightRed": "#A4244D",
+        "brightGreen": "#1B663E",
+        "brightYellow": "#7A590A",
+        "brightBlue": "#214784",
+        "brightPurple": "#5C2D8D",
+        "brightCyan": "#1A5E72",
+        "brightWhite": "#454E56"
     }
   ]
 }

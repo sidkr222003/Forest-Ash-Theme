@@ -1,29 +1,29 @@
 # Forest Ash Theme — Warp Terminal
-# Generated: 2026-07-19
+# Generated: 2026-12-16
 # Usage: save as  ~/.warp/themes/forest-ash.yaml
 #        then in Warp: Settings → Appearance → Themes → forest-ash
 
 name: "Forest Ash Kage Washi Light"
-accent: "#313F35"
+accent: "#2A6D57"
 background: "#F6F8F8"
-foreground: "#313F35"
+foreground: "#2D3C32"
 details: "lighter"
 terminal_colors:
   normal:
-    black:   "#7397FA"
-    red:     "#3AC921"
-    green:   "#397F5D"
-    yellow:  "#A38933"
-    blue:    "#3C639A"
-    magenta: "#65469B"
-    cyan:    "#678D57"
-    white:   "#1D554D"
+    black:   "#353C42"
+    red:     "#B03A4A"
+    green:   "#27724F"
+    yellow:  "#8A6914"
+    blue:    "#2E598E"
+    magenta: "#644094"
+    cyan:    "#25706C"
+    white:   "#5A636B"
   bright:
-    black:   "#7E90C7"
-    red:     "#53ED2E"
-    green:   "#41AA76"
-    yellow:  "#CCA933"
-    blue:    "#4176C3"
-    magenta: "#61818D"
-    cyan:    "#BE3ADC"
-    white:   "#EF2D49"
+    black:   "#5C666E"
+    red:     "#A7293A"
+    green:   "#1A6542"
+    yellow:  "#7A5B0A"
+    blue:    "#204C83"
+    magenta: "#572F8C"
+    cyan:    "#18635F"
+    white:   "#454E56"

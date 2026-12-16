@@ -1,29 +1,29 @@
 # Forest Ash Theme — Warp Terminal
-# Generated: 2026-07-19
+# Generated: 2026-12-16
 # Usage: save as  ~/.warp/themes/forest-ash.yaml
 #        then in Warp: Settings → Appearance → Themes → forest-ash
 
 name: "Forest Ash Shoji Night Light"
-accent: "#2E3C42"
+accent: "#1F6A85"
 background: "#F6F8F9"
-foreground: "#2E3C42"
+foreground: "#2B3940"
 details: "lighter"
 terminal_colors:
   normal:
-    black:   "#3CF200"
-    red:     "#16FE02"
-    green:   "#397F61"
-    yellow:  "#A38C33"
-    blue:    "#3985CF"
-    magenta: "#5F469B"
-    cyan:    "#41818B"
-    white:   "#7154FD"
+    black:   "#353C42"
+    red:     "#B33642"
+    green:   "#267354"
+    yellow:  "#896B14"
+    blue:    "#2B6594"
+    magenta: "#5E4094"
+    cyan:    "#21727D"
+    white:   "#5A636B"
   bright:
-    black:   "#7E27CA"
-    red:     "#8C97FF"
-    green:   "#41AA7D"
-    yellow:  "#CCAD33"
-    blue:    "#550A95"
-    magenta: "#A75FD6"
-    cyan:    "#47A8B8"
-    white:   "#1BC290"
+    black:   "#5C666E"
+    red:     "#AA2632"
+    green:   "#196647"
+    yellow:  "#795D0A"
+    blue:    "#1D5889"
+    magenta: "#502F8C"
+    cyan:    "#15656F"
+    white:   "#454E56"

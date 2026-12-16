@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Forest Ash Theme — JetBrains Color Scheme
-  Generated: 2026-07-19
+  Generated: 2026-12-16
   Import: Settings → Editor → Color Scheme → ⚙ → Import Scheme (.icls)
   Supports: IntelliJ IDEA, Rider, CLion, PyCharm, WebStorm, GoLand, DataGrip, Android Studio
 -->
 <scheme name="Forest Ash Kage Washi" version="142" parent_scheme="DARK">
   <metaInfo>
-    <property name="created">2026-07-19</property>
+    <property name="created">2026-12-16</property>
     <property name="ide">IntelliJ IDEA</property>
     <property name="ideVersion">2024.1</property>
     <property name="originalScheme">Forest Ash Kage Washi</property>
@@ -17,34 +17,34 @@
     <option name="FOREGROUND" value="dbdfdc" />
     <option name="CARET_COLOR" value="a6c0b6" />
     <option name="CARET_ROW_COLOR" value="12151520" />
-    <option name="SELECTION_BACKGROUND" value="3a5049" />
+    <option name="SELECTION_BACKGROUND" value="3f4946" />
     <option name="SELECTION_FOREGROUND" value="dbdfdc" />
-    <option name="LINE_NUMBERS_COLOR" value="838e8b" />
+    <option name="LINE_NUMBERS_COLOR" value="7a8682" />
     <option name="LINE_NUMBER_ON_CARET_ROW_COLOR" value="dbdfdc" />
-    <option name="GUTTER_BACKGROUND" value="141a19" />
-    <option name="INDENT_GUIDE" value="37504a" />
+    <option name="GUTTER_BACKGROUND" value="161b1a" />
+    <option name="INDENT_GUIDE" value="303433" />
     <option name="SELECTED_INDENT_GUIDE" value="a6c0b680" />
-    <option name="WHITESPACES" value="838e8b80" />
+    <option name="WHITESPACES" value="7a868280" />
     <option name="ADDED_LINES_COLOR" value="b8d6ca60" />
     <option name="MODIFIED_LINES_COLOR" value="a6c0b660" />
     <option name="DELETED_LINES_COLOR" value="9cb8ae60" />
     <!-- Terminal ANSI -->
-      <option name="CONSOLE_BLACK" value="1a2221" />
-      <option name="CONSOLE_RED" value="cc9090" />
+      <option name="CONSOLE_BLACK" value="262929" />
+      <option name="CONSOLE_RED" value="cf8f8f" />
       <option name="CONSOLE_GREEN" value="93c0aa" />
       <option name="CONSOLE_YELLOW" value="c7b781" />
       <option name="CONSOLE_BLUE" value="8fa8cc" />
-      <option name="CONSOLE_MAGENTA" value="b29fd3" />
-      <option name="CONSOLE_CYAN" value="8fc8c2" />
+      <option name="CONSOLE_MAGENTA" value="b39ac9" />
+      <option name="CONSOLE_CYAN" value="8fc3c0" />
       <option name="CONSOLE_WHITE" value="dbdfdc" />
-      <option name="CONSOLE_BRIGHT_BLACK" value="515756" />
-      <option name="CONSOLE_BRIGHT_RED" value="d7a8a8" />
-      <option name="CONSOLE_BRIGHT_GREEN" value="abcebd" />
-      <option name="CONSOLE_BRIGHT_YELLOW" value="d3c79d" />
-      <option name="CONSOLE_BRIGHT_BLUE" value="a8bbd7" />
-      <option name="CONSOLE_BRIGHT_MAGENTA" value="c3b4dd" />
-      <option name="CONSOLE_BRIGHT_CYAN" value="a8d4cf" />
-      <option name="CONSOLE_BRIGHT_WHITE" value="dee2df" />
+      <option name="CONSOLE_BRIGHT_BLACK" value="666a69" />
+      <option name="CONSOLE_BRIGHT_RED" value="e0acac" />
+      <option name="CONSOLE_BRIGHT_GREEN" value="acd5c1" />
+      <option name="CONSOLE_BRIGHT_YELLOW" value="d9cb9d" />
+      <option name="CONSOLE_BRIGHT_BLUE" value="abc0de" />
+      <option name="CONSOLE_BRIGHT_MAGENTA" value="cab5dc" />
+      <option name="CONSOLE_BRIGHT_CYAN" value="a9d7d4" />
+      <option name="CONSOLE_BRIGHT_WHITE" value="ebedec" />
   </colors>
   <attributes>
     <attributes>
@@ -72,42 +72,42 @@
     <attributes>
       <option name="SELECTION">
         <value>
-          <option name="BACKGROUND" value="3a5049" />
+          <option name="BACKGROUND" value="3f4946" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="LINE_NUMBERS_COLOR">
         <value>
-          <option name="FOREGROUND" value="838e8b" />
+          <option name="FOREGROUND" value="7a8682" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="GUTTER_BACKGROUND">
         <value>
-          <option name="BACKGROUND" value="141a19" />
+          <option name="BACKGROUND" value="161b1a" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="TEARLINE_COLOR">
         <value>
-          <option name="FOREGROUND" value="37504a" />
+          <option name="FOREGROUND" value="303433" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="RIGHT_MARGIN_COLOR">
         <value>
-          <option name="FOREGROUND" value="37504a" />
+          <option name="FOREGROUND" value="303433" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="WHITESPACES">
         <value>
-          <option name="FOREGROUND" value="838e8b" />
+          <option name="FOREGROUND" value="7a8682" />
         </value>
       </option>
     </attributes>

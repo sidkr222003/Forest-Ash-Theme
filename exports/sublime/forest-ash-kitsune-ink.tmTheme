@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- Forest Ash Theme — Sublime Text / TextMate (.tmTheme) -->
-<!-- Generated: 2026-07-19 -->
+<!-- Generated: 2026-12-16 -->
 <!-- Import: Preferences → Browse Packages → drop into Packages/User/ -->
 <plist version="1.0">
 <dict>
@@ -16,16 +16,16 @@
 				<key>background</key><string>#141313</string>
 				<key>foreground</key><string>#DED8D2</string>
 				<key>caret</key><string>#D9A57B</string>
-				<key>selection</key><string>#5A403160</string>
+				<key>selection</key><string>#4F3F3260</string>
 				<key>selectionForeground</key><string>#DED8D2</string>
-				<key>lineHighlight</key><string>#18151360</string>
+				<key>lineHighlight</key><string>#19161460</string>
 				<key>findHighlight</key><string>#D9A57B60</string>
 				<key>findHighlightForeground</key><string>#DED8D2</string>
-				<key>minimapBorder</key><string>#483A30</string>
-				<key>guide</key><string>#483A3040</string>
+				<key>minimapBorder</key><string>#332F2D</string>
+				<key>guide</key><string>#332F2D40</string>
 				<key>activeGuide</key><string>#D9A57B80</string>
-				<key>stackGuide</key><string>#483A3060</string>
-				<key>invisibles</key><string>#8D837B</string>
+				<key>stackGuide</key><string>#332F2D60</string>
+				<key>invisibles</key><string>#8A7F75</string>
 			</dict>
 		</dict>
 		<dict>

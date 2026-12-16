@@ -1,5 +1,5 @@
 // Forest Ash Theme — Windows Terminal Color Scheme
-// Generated: 2026-07-19
+// Generated: 2026-12-16
 // Usage:
 //   1. Open Windows Terminal Settings (Ctrl+,)
 //   2. Click "Open JSON file" at bottom left
@@ -16,23 +16,23 @@
         "background": "#10161A",
         "foreground": "#D8E0E4",
         "cursorColor": "#8BC6D9",
-        "selectionBackground": "#2D4D59",
-        "black": "#182026",
-        "red": "#CA8484",
+        "selectionBackground": "#354B54",
+        "black": "#242A2E",
+        "red": "#D18888",
         "green": "#8AC0A9",
         "yellow": "#C2B47E",
         "blue": "#7BA9CD",
         "purple": "#A795D2",
         "cyan": "#7EC4CF",
         "white": "#D8E0E4",
-        "brightBlack": "#4F565A",
-        "brightRed": "#D69F9F",
-        "brightGreen": "#A4CEBC",
-        "brightYellow": "#CFC59A",
-        "brightBlue": "#98BCD8",
-        "brightPurple": "#BAACDC",
-        "brightCyan": "#9AD1DA",
-        "brightWhite": "#DBE2E6"
+        "brightBlack": "#646B6F",
+        "brightRed": "#E1A6A6",
+        "brightGreen": "#A4D4C0",
+        "brightYellow": "#D5C999",
+        "brightBlue": "#98BFDE",
+        "brightPurple": "#C0B2E3",
+        "brightCyan": "#9CD6DF",
+        "brightWhite": "#EAEEF0"
     }
   ]
 }

@@ -1,5 +1,5 @@
 // Forest Ash Theme — Windows Terminal Color Scheme
-// Generated: 2026-07-19
+// Generated: 2026-12-16
 // Usage:
 //   1. Open Windows Terminal Settings (Ctrl+,)
 //   2. Click "Open JSON file" at bottom left
@@ -14,25 +14,25 @@
     {
         "name": "Forest Ash Bamboo Midnight Light",
         "background": "#F6F9F7",
-        "foreground": "#304033",
-        "cursorColor": "#304033",
-        "selectionBackground": "#BFE3D3",
-        "black": "#BC3FE9",
-        "red": "#A63A3A",
-        "green": "#397F51",
-        "yellow": "#A38E33",
-        "blue": "#3C6B9A",
-        "purple": "#64469B",
-        "cyan": "#418B83",
-        "white": "#376E4B",
-        "brightBlack": "#B81404",
-        "brightRed": "#C94040",
-        "brightGreen": "#41AA66",
-        "brightYellow": "#CCB033",
-        "brightBlue": "#4182C3",
-        "brightPurple": "#7B55BE",
-        "brightCyan": "#47B8AC",
-        "brightWhite": "#3946DB"
+        "foreground": "#2C3D2F",
+        "cursorColor": "#236E45",
+        "selectionBackground": "#C8DAD0",
+        "black": "#353C42",
+        "red": "#B3363A",
+        "green": "#267344",
+        "yellow": "#886B14",
+        "blue": "#2D608E",
+        "purple": "#634094",
+        "cyan": "#23756E",
+        "white": "#5A636B",
+        "brightBlack": "#5C666E",
+        "brightRed": "#AA262A",
+        "brightGreen": "#196637",
+        "brightYellow": "#785D0A",
+        "brightBlue": "#1F5383",
+        "brightPurple": "#562F8C",
+        "brightCyan": "#176861",
+        "brightWhite": "#454E56"
     }
   ]
 }

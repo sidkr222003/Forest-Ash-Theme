@@ -1,5 +1,5 @@
 # Forest Ash Theme — Alacritty Configuration
-# Generated: 2026-07-19
+# Generated: 2026-12-16
 # Usage: paste into your alacritty.toml, or import with:
 #   [general]
 #   import = ["~/.config/alacritty/themes/forest-ash.toml"]
@@ -8,40 +8,40 @@
 
 [colors.primary]
 background = "#F6F9F7"
-foreground = "#304033"
+foreground = "#2C3D2F"
 
 [colors.cursor]
 text   = "#F6F9F7"
-cursor = "#304033"
+cursor = "#236E45"
 
 [colors.selection]
-text       = "#304033"
-background = "#BFE3D3"
+text       = "#2C3D2F"
+background = "#C8DAD0"
 
 [colors.normal]
-black   = "#BC3FE9"
-red     = "#A63A3A"
-green   = "#397F51"
-yellow  = "#A38E33"
-blue    = "#3C6B9A"
-magenta = "#64469B"
-cyan    = "#418B83"
-white   = "#376E4B"
+black   = "#353C42"
+red     = "#B3363A"
+green   = "#267344"
+yellow  = "#886B14"
+blue    = "#2D608E"
+magenta = "#634094"
+cyan    = "#23756E"
+white   = "#5A636B"
 
 [colors.bright]
-black   = "#B81404"
-red     = "#C94040"
-green   = "#41AA66"
-yellow  = "#CCB033"
-blue    = "#4182C3"
-magenta = "#7B55BE"
-cyan    = "#47B8AC"
-white   = "#3946DB"
+black   = "#5C666E"
+red     = "#AA262A"
+green   = "#196637"
+yellow  = "#785D0A"
+blue    = "#1F5383"
+magenta = "#562F8C"
+cyan    = "#176861"
+white   = "#454E56"
 
 # Semantic colors (not standard Alacritty, for reference)
-# accent   = "#304033"
-# keyword  = "#288651"
-# string   = "#328657"
-# function = "#296544"
-# type     = "#2C6D4B"
-# comment  = "#669976"
+# accent   = "#236E45"
+# keyword  = "#217244"
+# string   = "#257049"
+# function = "#235C3E"
+# type     = "#276344"
+# comment  = "#5A7A65"

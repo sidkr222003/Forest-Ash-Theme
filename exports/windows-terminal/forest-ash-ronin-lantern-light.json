@@ -1,5 +1,5 @@
 // Forest Ash Theme — Windows Terminal Color Scheme
-// Generated: 2026-07-19
+// Generated: 2026-12-16
 // Usage:
 //   1. Open Windows Terminal Settings (Ctrl+,)
 //   2. Click "Open JSON file" at bottom left
@@ -14,25 +14,25 @@
     {
         "name": "Forest Ash Ronin Lantern Light",
         "background": "#F8F7F6",
-        "foreground": "#46372A",
-        "cursorColor": "#46372A",
-        "selectionBackground": "#E6CFBC",
-        "black": "#3A4044",
-        "red": "#A6513A",
-        "green": "#5B7F39",
-        "yellow": "#A37D33",
-        "blue": "#3C689A",
-        "purple": "#78469B",
-        "cyan": "#418B83",
-        "white": "#E9EDF1",
-        "brightBlack": "#60686E",
-        "brightRed": "#C95D40",
-        "brightGreen": "#74AA41",
-        "brightYellow": "#CC9833",
-        "brightBlue": "#417DC3",
-        "brightPurple": "#9355BE",
-        "brightCyan": "#47B8AB",
-        "brightWhite": "#F7FAFD"
+        "foreground": "#423428",
+        "cursorColor": "#965622",
+        "selectionBackground": "#E2D4C7",
+        "black": "#353C42",
+        "red": "#B04632",
+        "green": "#4A6E29",
+        "yellow": "#8A6514",
+        "blue": "#2F5E8E",
+        "purple": "#723F91",
+        "cyan": "#24736D",
+        "white": "#5A636B",
+        "brightBlack": "#5C666E",
+        "brightRed": "#A63722",
+        "brightGreen": "#3D621C",
+        "brightYellow": "#7A570A",
+        "brightBlue": "#205183",
+        "brightPurple": "#662E88",
+        "brightCyan": "#186660",
+        "brightWhite": "#454E56"
     }
   ]
 }

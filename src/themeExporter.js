@@ -40,6 +40,24 @@
 
 // ─── Palette normaliser ───────────────────────────────────────────────────────
 
+function opaqueHex(color, backdrop = '#1c1e22') {
+  if (typeof color !== 'string') return null;
+  const s = color.trim();
+  const m = /^#([0-9a-f]{6})([0-9a-f]{2})?$/i.exec(s);
+  if (!m) return null;
+  if (!m[2]) return '#' + m[1].toUpperCase();
+  const alpha = parseInt(m[2], 16) / 255;
+  const bm = /^#([0-9a-f]{6})/i.exec(String(backdrop || '').trim());
+  const br = bm ? parseInt(bm[1].slice(0, 2), 16) : 28;
+  const bg = bm ? parseInt(bm[1].slice(2, 4), 16) : 30;
+  const bb = bm ? parseInt(bm[1].slice(4, 6), 16) : 34;
+  const r = Math.round(parseInt(m[1].slice(0, 2), 16) * alpha + br * (1 - alpha));
+  const g = Math.round(parseInt(m[1].slice(2, 4), 16) * alpha + bg * (1 - alpha));
+  const b = Math.round(parseInt(m[1].slice(4, 6), 16) * alpha + bb * (1 - alpha));
+  const toByte = v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0').toUpperCase();
+  return `#${toByte(r)}${toByte(g)}${toByte(b)}`;
+}
+
 /**
  * Build a normalised palette from a raw VS Code theme JSON + metadata.
  * Call this before passing to any exporter.
@@ -52,16 +70,16 @@ function buildPalette(themeJson, meta) {
     ? meta.isDark
     : (themeJson?.type !== 'light');
 
-  const bg      = c['editor.background']   || (isDark ? '#1c1e22' : '#f5f5f0');
-  const fg      = c['editor.foreground']   || (isDark ? '#d4d4d4' : '#333333');
-  const accent  = c['textLink.foreground'] || c['editorCursor.foreground'] || fg;
-  const uiBg    = c['sideBar.background']  || c['activityBar.background'] || bg;
-  const uiFg    = c['sideBar.foreground']  || fg;
-  const selection = c['editor.selectionBackground'] || (isDark ? '#264f78' : '#add6ff');
-  const lineNum   = c['editorLineNumber.foreground'] || fg + '66';
-  const border    = c['panel.border'] || c['editorGroup.border'] || (isDark ? '#3c3c3c' : '#d4d4d4');
-  const statusBg  = c['statusBar.background'] || accent;
-  const statusFg  = c['statusBar.foreground'] || '#ffffff';
+  const bg        = opaqueHex(c['editor.background']) || (isDark ? '#1C1E22' : '#F5F5F0');
+  const fg        = opaqueHex(c['editor.foreground'], bg) || (isDark ? '#D4D4D4' : '#333333');
+  const accent    = opaqueHex(c['textLink.foreground'] || c['editorCursor.foreground'], bg) || fg;
+  const uiBg      = opaqueHex(c['sideBar.background'] || c['activityBar.background'], bg) || bg;
+  const uiFg      = opaqueHex(c['sideBar.foreground'], uiBg) || fg;
+  const selection = opaqueHex(c['editor.selectionBackground'], bg) || (isDark ? '#264F78' : '#ADD6FF');
+  const lineNum   = opaqueHex(c['editorLineNumber.foreground'], bg) || (isDark ? '#6D7A74' : '#707B76');
+  const border    = opaqueHex(c['panel.border'] || c['editorGroup.border'], uiBg) || (isDark ? '#3C3C3C' : '#D4D4D4');
+  const statusBg  = opaqueHex(c['statusBar.background'], uiBg) || uiBg;
+  const statusFg  = opaqueHex(c['statusBar.foreground'], statusBg) || fg;
 
   // Syntax from tokenColors
   const pick = (keys) => {
@@ -69,13 +87,13 @@ function buildPalette(themeJson, meta) {
       const scopes = (Array.isArray(rule.scope) ? rule.scope : [rule.scope])
         .filter(Boolean).map(s => String(s).toLowerCase());
       if (keys.some(k => scopes.some(s => s.includes(k))) && rule.settings?.foreground) {
-        return rule.settings.foreground;
+        return opaqueHex(rule.settings.foreground, bg);
       }
     }
     return null;
   };
 
-  const comment  = pick(['comment'])                                                || fg + '88';
+  const comment  = pick(['comment'])                                                || lineNum;
   const keyword  = pick(['keyword', 'storage'])                                     || accent;
   const str      = pick(['string'])                                                  || accent;
   const func     = pick(['entity.name.function', 'support.function'])               || accent;
@@ -94,8 +112,8 @@ function buildPalette(themeJson, meta) {
   const ansiDefaults = isDark
     ? ['#282c34','#e06c75','#98c379','#e5c07b','#61afef','#c678dd','#56b6c2','#abb2bf',
        '#3e4451','#e06c75','#98c379','#e5c07b','#61afef','#c678dd','#56b6c2','#ffffff']
-    : ['#383a42','#e45649','#50a14f','#c18401','#4078f2','#a626a4','#0184bc','#fafafa',
-       '#696c77','#e45649','#50a14f','#c18401','#4078f2','#a626a4','#0184bc','#ffffff'];
+    : ['#383a42','#e45649','#50a14f','#c18401','#4078f2','#a626a4','#0184bc','#595959',
+       '#696c77','#e45649','#50a14f','#c18401','#4078f2','#a626a4','#0184bc','#454545'];
   const ansiNames = [
     'black','red','green','yellow','blue','magenta','cyan','white',
     'brightBlack','brightRed','brightGreen','brightYellow',
@@ -103,7 +121,7 @@ function buildPalette(themeJson, meta) {
   ];
   const ansi = {};
   ansiNames.forEach((name, i) => {
-    ansi[name] = c[ansiKeys[i]] || ansiDefaults[i];
+    ansi[name] = opaqueHex(c[ansiKeys[i]], bg) || ansiDefaults[i];
   });
 
   return {

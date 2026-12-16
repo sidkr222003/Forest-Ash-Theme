@@ -1,5 +1,5 @@
 // Forest Ash Theme — Zed Editor Theme
-// Generated: 2026-07-19
+// Generated: 2026-12-16
 // Usage: save as  ~/.config/zed/themes/forest-ash.json
 //        then in settings.json: "theme": "Forest Ash Shoji Night"
 {
@@ -14,13 +14,13 @@
         "background": "#10161A",
         "editor.background": "#10161A",
         "editor.foreground": "#D8E0E4",
-        "editor.line_number": "#7A8A92",
+        "editor.line_number": "#748690",
         "editor.active_line_number": "#D8E0E4",
-        "editor.selection.background": "#2D4D5960",
+        "editor.selection.background": "#354B5460",
         "editor.gutter.background": "#141B20",
         "editor.active_line.background": "#141B2040",
         "editor.highlighted_line.background": "#141B2040",
-        "editor.invisible": "#7A8A92",
+        "editor.invisible": "#748690",
         "editor.document_highlight.read_background": "#8BC6D920",
         "editor.document_highlight.write_background": "#8BC6D930",
         "surface.background": "#141B20",
@@ -32,18 +32,18 @@
         "tab.inactive_background": "#141B20",
         "scrollbar_thumb.background": "#8BC6D940",
         "scrollbar.track.background": "#141B20",
-        "scrollbar.track.border": "#314750",
-        "status_bar.background": "#1C262C",
+        "scrollbar.track.border": "#2D3539",
+        "status_bar.background": "#141B20",
         "title_bar.background": "#141B20",
         "title_bar.inactive_background": "#141B20",
-        "border": "#314750",
+        "border": "#2D3539",
         "border.selected": "#8BC6D9",
         "border.focused": "#8BC6D9",
         "text": "#D8E0E4",
         "text.muted": "#7A8A92",
-        "text.placeholder": "#7A8A92",
+        "text.placeholder": "#748690",
         "text.accent": "#8BC6D9",
-        "text.disabled": "#7A8A92",
+        "text.disabled": "#748690",
         "link_text.hover": "#BFE4F1",
         "syntax": {
           "comment": {
@@ -147,22 +147,22 @@
         "terminal.foreground": "#D8E0E4",
         "terminal.bright_foreground": "#D8E0E4",
         "terminal.dim_foreground": "#7A8A92",
-        "terminal.ansi.black": "#182026",
-        "terminal.ansi.red": "#CA8484",
+        "terminal.ansi.black": "#242A2E",
+        "terminal.ansi.red": "#D18888",
         "terminal.ansi.green": "#8AC0A9",
         "terminal.ansi.yellow": "#C2B47E",
         "terminal.ansi.blue": "#7BA9CD",
         "terminal.ansi.magenta": "#A795D2",
         "terminal.ansi.cyan": "#7EC4CF",
         "terminal.ansi.white": "#D8E0E4",
-        "terminal.ansi.bright_black": "#4F565A",
-        "terminal.ansi.bright_red": "#D69F9F",
-        "terminal.ansi.bright_green": "#A4CEBC",
-        "terminal.ansi.bright_yellow": "#CFC59A",
-        "terminal.ansi.bright_blue": "#98BCD8",
-        "terminal.ansi.bright_magenta": "#BAACDC",
-        "terminal.ansi.bright_cyan": "#9AD1DA",
-        "terminal.ansi.bright_white": "#DBE2E6"
+        "terminal.ansi.bright_black": "#646B6F",
+        "terminal.ansi.bright_red": "#E1A6A6",
+        "terminal.ansi.bright_green": "#A4D4C0",
+        "terminal.ansi.bright_yellow": "#D5C999",
+        "terminal.ansi.bright_blue": "#98BFDE",
+        "terminal.ansi.bright_magenta": "#C0B2E3",
+        "terminal.ansi.bright_cyan": "#9CD6DF",
+        "terminal.ansi.bright_white": "#EAEEF0"
       }
     }
   ]
