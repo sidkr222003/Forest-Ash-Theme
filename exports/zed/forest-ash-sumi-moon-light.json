@@ -1,5 +1,5 @@
 // Forest Ash Theme — Zed Editor Theme
-// Generated: 2026-07-19
+// Generated: 2026-12-16
 // Usage: save as  ~/.config/zed/themes/forest-ash.json
 //        then in settings.json: "theme": "Forest Ash Sumi Moon Light"
 {
@@ -13,41 +13,41 @@
       "style": {
         "background": "#F6F6F8",
         "editor.background": "#F6F6F8",
-        "editor.foreground": "#353041",
-        "editor.line_number": "#36313F",
-        "editor.active_line_number": "#353041",
-        "editor.selection.background": "#CAC5DE60",
+        "editor.foreground": "#332E3F",
+        "editor.line_number": "#6D6580",
+        "editor.active_line_number": "#332E3F",
+        "editor.selection.background": "#D3CDE160",
         "editor.gutter.background": "#EEEEF2",
         "editor.active_line.background": "#EEEEF240",
         "editor.highlighted_line.background": "#EEEEF240",
-        "editor.invisible": "#36313F",
-        "editor.document_highlight.read_background": "#35304120",
-        "editor.document_highlight.write_background": "#35304130",
+        "editor.invisible": "#6D6580",
+        "editor.document_highlight.read_background": "#563B8E20",
+        "editor.document_highlight.write_background": "#563B8E30",
         "surface.background": "#EEEEF2",
         "panel.background": "#EEEEF2",
-        "pane.focused_border": "#353041",
+        "pane.focused_border": "#563B8E",
         "toolbar.background": "#EEEEF2",
         "tab_bar.background": "#EEEEF2",
         "tab.active_background": "#F6F6F8",
         "tab.inactive_background": "#EEEEF2",
-        "scrollbar_thumb.background": "#35304140",
+        "scrollbar_thumb.background": "#563B8E40",
         "scrollbar.track.background": "#EEEEF2",
-        "scrollbar.track.border": "#B4B0CA",
-        "status_bar.background": "#EEEDF2",
+        "scrollbar.track.border": "#D2D1D7",
+        "status_bar.background": "#EEEEF2",
         "title_bar.background": "#EEEEF2",
         "title_bar.inactive_background": "#EEEEF2",
-        "border": "#B4B0CA",
-        "border.selected": "#353041",
-        "border.focused": "#353041",
-        "text": "#353041",
-        "text.muted": "#766699",
-        "text.placeholder": "#36313F",
-        "text.accent": "#353041",
-        "text.disabled": "#36313F",
+        "border": "#D2D1D7",
+        "border.selected": "#563B8E",
+        "border.focused": "#563B8E",
+        "text": "#332E3F",
+        "text.muted": "#675C85",
+        "text.placeholder": "#6D6580",
+        "text.accent": "#563B8E",
+        "text.disabled": "#6D6580",
         "link_text.hover": "#432965",
         "syntax": {
           "comment": {
-            "color": "#766699",
+            "color": "#675C85",
             "font_style": "italic"
           },
           "keyword": {
@@ -55,13 +55,13 @@
             "font_weight": 700
           },
           "operator": {
-            "color": "#353041"
+            "color": "#332E3F"
           },
           "string": {
             "color": "#493286"
           },
           "string.escape": {
-            "color": "#353041"
+            "color": "#563B8E"
           },
           "number": {
             "color": "#4E297A"
@@ -116,21 +116,21 @@
             "color": "#2F2A3C"
           },
           "embedded": {
-            "color": "#353041"
+            "color": "#332E3F"
           },
           "markup.heading": {
             "color": "#492886",
             "font_weight": 700
           },
           "markup.list": {
-            "color": "#353041"
+            "color": "#332E3F"
           },
           "markup.bold": {
-            "color": "#353041",
+            "color": "#332E3F",
             "font_weight": 700
           },
           "markup.italic": {
-            "color": "#353041",
+            "color": "#332E3F",
             "font_style": "italic"
           },
           "markup.link_text": {
@@ -144,25 +144,25 @@
           }
         },
         "terminal.background": "#F6F6F8",
-        "terminal.foreground": "#353041",
-        "terminal.bright_foreground": "#353041",
-        "terminal.dim_foreground": "#766699",
-        "terminal.ansi.black": "#342EC6",
-        "terminal.ansi.red": "#A63A62",
-        "terminal.ansi.green": "#397F57",
-        "terminal.ansi.yellow": "#A38133",
-        "terminal.ansi.blue": "#3C5E9A",
-        "terminal.ansi.magenta": "#6B469B",
-        "terminal.ansi.cyan": "#417B8B",
-        "terminal.ansi.white": "#23388A",
-        "terminal.ansi.bright_black": "#295BCD",
-        "terminal.ansi.bright_red": "#C94073",
-        "terminal.ansi.bright_green": "#41AA6E",
-        "terminal.ansi.bright_yellow": "#CC9D33",
-        "terminal.ansi.bright_blue": "#4170C3",
-        "terminal.ansi.bright_magenta": "#8355BE",
-        "terminal.ansi.bright_cyan": "#479FB8",
-        "terminal.ansi.bright_white": "#DD5080"
+        "terminal.foreground": "#332E3F",
+        "terminal.bright_foreground": "#332E3F",
+        "terminal.dim_foreground": "#675C85",
+        "terminal.ansi.black": "#353C42",
+        "terminal.ansi.red": "#AE345B",
+        "terminal.ansi.green": "#28724B",
+        "terminal.ansi.yellow": "#8A6714",
+        "terminal.ansi.blue": "#30548F",
+        "terminal.ansi.magenta": "#693E96",
+        "terminal.ansi.cyan": "#276B7E",
+        "terminal.ansi.white": "#5A636B",
+        "terminal.ansi.bright_black": "#5C666E",
+        "terminal.ansi.bright_red": "#A4244D",
+        "terminal.ansi.bright_green": "#1B663E",
+        "terminal.ansi.bright_yellow": "#7A590A",
+        "terminal.ansi.bright_blue": "#214784",
+        "terminal.ansi.bright_magenta": "#5C2D8D",
+        "terminal.ansi.bright_cyan": "#1A5E72",
+        "terminal.ansi.bright_white": "#454E56"
       }
     }
   ]

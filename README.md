@@ -316,7 +316,7 @@ Generated themes are saved inside the extension's `themes/custom/` folder and re
 | `name` | `forest-ash-theme` |
 | `displayName` | `Forest Ash Theme` |
 | `publisher` | `NK2552003` |
-| `version` | `1.5.3` |
+| `version` | `1.6.0` |
 | `engines.vscode` | `^1.70.0` |
 
 ---

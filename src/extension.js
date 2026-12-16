@@ -17,6 +17,11 @@ const {
 const { buildPalette, EXPORT_TARGETS } = require('./themeExporter');
 const { buildThemeStudioHtml } = require('./themeStudio');
 const {
+  buildSidebarPreviewHtml,
+  buildSidebarPaletteHtml,
+  buildSidebarCustomThemesHtml,
+} = require('./sidebarWebviews');
+const {
   validateThemeName,
   validateThemeJson,
   parsePaletteText,
@@ -108,15 +113,18 @@ function patchPackageJson(meta) {
 }
 
 function unpatchPackageJson(label) {
-  const pkgPath = path.join(extRoot(), 'package.json');
-  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+  pkgWriteLock = pkgWriteLock.then(() => {
+    const pkgPath = path.join(extRoot(), 'package.json');
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
 
-  if (!pkg.contributes?.themes) return;
-  const before = pkg.contributes.themes.length;
-  pkg.contributes.themes = pkg.contributes.themes.filter(t => t.label !== label);
-  if (pkg.contributes.themes.length !== before) {
-    fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n', 'utf8');
-  }
+    if (!pkg.contributes?.themes) return;
+    const before = pkg.contributes.themes.length;
+    pkg.contributes.themes = pkg.contributes.themes.filter(t => t.label !== label);
+    if (pkg.contributes.themes.length !== before) {
+      fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n', 'utf8');
+    }
+  });
+  return pkgWriteLock;
 }
 
 // ─── Storage helpers ──────────────────────────────────────────────────────────
@@ -133,7 +141,7 @@ function saveCustomMeta(context, meta) {
   return context.globalState.update(CUSTOM_STATE_KEY, customs);
 }
 
-function deleteCustomMeta(context, label) {
+async function deleteCustomMeta(context, label) {
   const customs = getCustomThemes(context);
   const idx = customs.findIndex(t => t.label === label);
   if (idx === -1) return false;
@@ -144,10 +152,10 @@ function deleteCustomMeta(context, label) {
     try { fs.unlinkSync(filePath); } catch (_) { /* ignore */ }
   }
 
-  unpatchPackageJson(label);
+  await unpatchPackageJson(label);
 
   customs.splice(idx, 1);
-  context.globalState.update(CUSTOM_STATE_KEY, customs);
+  await context.globalState.update(CUSTOM_STATE_KEY, customs);
   return true;
 }
 
@@ -396,343 +404,7 @@ async function readAnyThemeJsonByLabel(context, themeLabel) {
 
 // ─── Tree view items ─────────────────────────────────────────────────────────
 
-// ─── Custom Themes sidebar — webview with mini preview cards ─────────────────
-
-function buildSidebarCustomThemesHtml(customs, activeLabel) {
-  const esc = s => String(s).replace(/[&<>"']/g, m =>
-    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]
-  );
-
-  if (!customs || customs.length === 0) {
-    return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
-<style>
-  body{margin:0;padding:0;font-family:var(--vscode-font-family);color:var(--vscode-foreground);background:transparent;}
-  .empty{padding:32px 16px;text-align:center;}
-  .empty-icon{font-size:32px;margin-bottom:12px;opacity:.4;}
-  .empty-title{font-size:12px;font-weight:600;margin-bottom:6px;opacity:.8;}
-  .empty-sub{font-size:11px;opacity:.5;line-height:1.5;}
-  .gen-btn{
-    margin-top:14px;padding:7px 16px;border:none;border-radius:5px;
-    font-size:11px;font-weight:600;cursor:pointer;
-    background:var(--vscode-button-background);
-    color:var(--vscode-button-foreground);
-  }
-  .gen-btn:hover{opacity:.85;}
-</style></head><body>
-<div class="empty">
-  <div class="empty-icon">🎨</div>
-  <div class="empty-title">No Custom Themes Yet</div>
-  <div class="empty-sub">Generate a theme from any base colour to see it here.</div>
-  <button class="gen-btn" onclick="gen()">Generate Theme</button>
-</div>
-<script>
-  const vscode = acquireVsCodeApi();
-  function gen() { vscode.postMessage({ type: 'generate' }); }
-</script>
-</body></html>`;
-  }
-
-  // Build a fake colour palette from the base hex for the mini mockup
-  function deriveColors(baseHex, isDark) {
-    // Simple deterministic palette derived purely from the hex string
-    // (no chroma-js available in the webview context)
-    const r = parseInt(baseHex.slice(1,3),16);
-    const g = parseInt(baseHex.slice(3,5),16);
-    const b = parseInt(baseHex.slice(5,7),16);
-    const lum = (0.299*r + 0.587*g + 0.114*b) / 255;
-    const bg   = isDark
-      ? `#${Math.max(0,r-160).toString(16).padStart(2,'0')}${Math.max(0,g-160).toString(16).padStart(2,'0')}${Math.max(0,b-140).toString(16).padStart(2,'0')}`
-      : '#f4f4f2';
-    const fg   = isDark ? '#d4d4d4' : '#333333';
-    return { bg, fg, accent: baseHex };
-  }
-
-  // Pick white or near-black text depending on background luminance
-  function contrastText(hexBg) {
-    try {
-      const r = parseInt(hexBg.slice(1,3),16);
-      const g = parseInt(hexBg.slice(3,5),16);
-      const b = parseInt(hexBg.slice(5,7),16);
-      return (0.299*r + 0.587*g + 0.114*b) > 140 ? '#111111' : '#ffffff';
-    } catch(_) { return '#ffffff'; }
-  }
-
-  const renderCard = meta => {
-    const isActive = meta.label === activeLabel;
-    const { bg, fg, accent } = deriveColors(meta.baseColor, meta.isDark);
-    const safeLabel = esc(meta.label);
-
-    // Text on accent — always contrast-safe
-    const accentText = contrastText(accent);
-
-    // Icon buttons: use a mid-grey that's always visible over any card bg
-    // Compute a neutral that's brighter than bg for dark themes, darker for light
-    const r = parseInt(bg.slice(1,3)||'28',16);
-    const g = parseInt(bg.slice(3,5)||'28',16);
-    const b = parseInt(bg.slice(5,7)||'28',16);
-    const bgLum = (0.299*r + 0.587*g + 0.114*b);
-    const iconBg   = bgLum < 128 ? '#5a5a5a' : '#c0c0c0';
-    const iconFg   = bgLum < 128 ? '#f0f0f0' : '#1a1a1a';
-
-    // 5 fake code lines using accent + fg variants
-    const lines = [
-      { color: accent,  w: 30 },
-      { color: fg,      w: 58 },
-      { color: accent,  w: 42 },
-      { color: fg,      w: 65 },
-      { color: accent,  w: 36 },
-    ].map(({ color, w }) =>
-      `<div class="cl"><span style="width:${w}%;background:${esc(color)};opacity:.82"></span></div>`
-    ).join('');
-
-    // 5-swatch row
-    const swatches = [accent, accent+'bb', accent+'88', fg+'88', fg+'44'].map(c =>
-      `<span class="sw" style="background:${esc(c)}"></span>`
-    ).join('');
-
-    const shortName = meta.label.replace(/^Forest Ash\s*/i, '') || meta.label;
-    const dateStr   = meta.generatedAt
-      ? new Date(meta.generatedAt).toLocaleDateString(undefined, { month:'short', day:'numeric', year:'numeric' })
-      : '';
-
-    return `<div class="card${isActive ? ' active' : ''}"
-               data-label="${safeLabel}"
-               style="--bg:${esc(bg)};--fg:${esc(fg)};--ac:${esc(accent)};"
-               onclick="apply('${safeLabel}')">
-
-      <!-- mini editor mockup -->
-      <div class="preview" style="background:${esc(bg)}">
-        <div class="titlebar" style="background:${esc(bg)};border-bottom:1px solid ${esc(accent)}33;">
-          <span class="dot" style="background:#ff5f57"></span>
-          <span class="dot" style="background:#febc2e"></span>
-          <span class="dot" style="background:#28c840"></span>
-          <span class="tab-lbl" style="color:${esc(fg)};border-bottom:2px solid ${esc(accent)};">
-            ${esc(shortName)}
-          </span>
-        </div>
-        <div class="code-area">
-          <div class="gutter">
-            ${[1,2,3,4,5].map(n=>`<div class="ln" style="color:${esc(fg)}44">${n}</div>`).join('')}
-          </div>
-          <div class="lines">${lines}</div>
-        </div>
-        <div class="statusbar" style="background:${esc(accent)}cc;">
-          <span style="color:${esc(accentText)};font-size:8px;padding:0 6px;opacity:.9;">
-            ${meta.isDark ? 'Dark' : 'Light'} · ${esc(meta.baseColor.toUpperCase())}
-          </span>
-        </div>
-      </div>
-
-      <!-- card footer -->
-      <div class="footer" style="background:${esc(bg)}f0;">
-        <div class="name" style="color:${esc(fg)};">${esc(shortName)}</div>
-        <div class="swatches">${swatches}</div>
-        ${dateStr ? `<div class="date">${esc(dateStr)}</div>` : ''}
-        <div class="actions" onclick="event.stopPropagation()">
-          ${isActive
-            ? `<div class="badge active-badge" style="background:${esc(accent)};color:${esc(accentText)};">● Active</div>`
-            : `<button class="btn apply-btn"
-                       style="background:${esc(accent)};color:${esc(accentText)};"
-                       onclick="apply('${safeLabel}')">Apply</button>`
-          }
-          <button class="btn icon-btn" title="Export"
-                  style="background:${esc(iconBg)};color:${esc(iconFg)};"
-                  onclick="exportTheme('${safeLabel}')">↑</button>
-          <button class="btn icon-btn del-btn" title="Delete"
-                  style="background:${esc(iconBg)};color:${esc(iconFg)};"
-                  onclick="del('${safeLabel}')">✕</button>
-        </div>
-      </div>
-    </div>`;
-  };
-
-  const cards = customs
-    .slice()
-    .sort((a,b) => a.label.localeCompare(b.label))
-    .map(renderCard)
-    .join('');
-
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
-<style>
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    font-family:var(--vscode-font-family,system-ui,sans-serif);
-    font-size:11px;
-    color:var(--vscode-foreground);
-    background:transparent;
-    padding-bottom:24px;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  /* ── sticky header ── */
-  .header{
-    position:sticky;top:0;z-index:20;
-    background:var(--vscode-sideBar-background,#252526);
-    border-bottom:1px solid var(--vscode-panel-border,#3c3c3c);
-    padding:10px 12px 8px;
-    display:flex;align-items:center;justify-content:space-between;
-  }
-  .header-left h2{font-size:12px;font-weight:600;}
-  .header-left .meta{font-size:10px;opacity:.5;margin-top:2px;}
-  .gen-header-btn{
-    padding:4px 10px;border:none;border-radius:4px;
-    font-size:10px;font-weight:600;cursor:pointer;
-    background:var(--vscode-button-background);
-    color:var(--vscode-button-foreground);
-    white-space:nowrap;
-  }
-  .gen-header-btn:hover{opacity:.85;}
-
-  /* ── search ── */
-  .search-wrap{padding:8px 10px 2px;}
-  .search-wrap input{
-    width:100%;padding:5px 8px;font-size:11px;
-    background:var(--vscode-input-background,#3c3c3c);
-    color:var(--vscode-input-foreground,#ccc);
-    border:1px solid var(--vscode-input-border,#555);
-    border-radius:3px;outline:none;
-  }
-  .search-wrap input:focus{border-color:var(--vscode-focusBorder,#007acc);}
-
-  /* ── grid ── */
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(130px,1fr));
-    gap:8px;
-    padding:8px 10px 4px;
-  }
-
-  /* ── card ── */
-  .card{
-    border-radius:8px;overflow:hidden;cursor:pointer;
-    border:1.5px solid var(--vscode-panel-border,#3c3c3c);
-    transition:transform .15s,box-shadow .15s,border-color .15s;
-    background:var(--vscode-sideBar-background);
-  }
-  .card:hover{
-    transform:translateY(-3px);
-    box-shadow:0 6px 18px rgba(0,0,0,.5);
-    border-color:var(--ac,#555);
-  }
-  .card.active{
-    border-color:var(--ac,#007acc);
-    box-shadow:0 0 0 1px var(--ac,#007acc);
-  }
-  .card.hidden{display:none;}
-
-  /* ── mini editor mockup ── */
-  .preview{height:88px;display:flex;flex-direction:column;overflow:hidden;}
-  .titlebar{display:flex;align-items:center;gap:4px;padding:4px 6px;flex-shrink:0;}
-  .dot{width:7px;height:7px;border-radius:50%;}
-  .tab-lbl{font-size:8px;padding:0 5px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px;opacity:.85;}
-  .code-area{display:flex;flex:1;overflow:hidden;padding:3px 0 2px;}
-  .gutter{display:flex;flex-direction:column;gap:2px;padding:0 5px;flex-shrink:0;}
-  .ln{font-size:7px;line-height:1;font-variant-numeric:tabular-nums;}
-  .lines{flex:1;display:flex;flex-direction:column;gap:3px;padding:0 4px;}
-  .cl{height:7px;border-radius:2px;overflow:hidden;}
-  .cl span{display:block;height:100%;border-radius:2px;}
-  .statusbar{height:10px;flex-shrink:0;display:flex;align-items:center;}
-
-  /* ── card footer ── */
-  .footer{
-    padding:6px 8px 7px;
-    display:flex;flex-direction:column;gap:4px;
-    border-top:1px solid rgba(255,255,255,.07);
-  }
-  .name{font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9;}
-  .swatches{display:flex;gap:3px;}
-  .sw{flex:1;height:5px;border-radius:2px;min-width:0;}
-  .date{font-size:9px;opacity:.4;}
-
-  /* ── action row ── */
-  .actions{display:flex;gap:4px;align-items:center;margin-top:1px;}
-  .btn{
-    border:none;border-radius:4px;cursor:pointer;
-    font-size:10px;font-weight:600;
-    transition:opacity .15s, background .15s;padding:4px 0;
-  }
-  .btn:hover{opacity:.85;}
-  .apply-btn{flex:1;}
-  .icon-btn{width:24px;flex-shrink:0;font-size:11px;}
-  .del-btn:hover{background:#c53030 !important;color:#fff !important;opacity:1;}
-  .active-badge{
-    flex:1;padding:3px 0;border-radius:4px;
-    font-size:10px;font-weight:600;text-align:center;
-  }
-
-  /* ── toast ── */
-  #toast{
-    position:fixed;bottom:12px;left:50%;transform:translateX(-50%) translateY(12px);
-    background:var(--vscode-badge-background,#4d4d4d);
-    color:var(--vscode-badge-foreground,#fff);
-    padding:4px 14px;border-radius:20px;
-    font-size:10px;pointer-events:none;
-    opacity:0;transition:opacity .2s,transform .2s;z-index:99;
-  }
-  #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-</style>
-</head>
-<body>
-
-<div class="header">
-  <div class="header-left">
-    <h2>Custom Themes</h2>
-    <div class="meta">${customs.length} theme${customs.length !== 1 ? 's' : ''}</div>
-  </div>
-  <button class="gen-header-btn" onclick="gen()">+ Generate</button>
-</div>
-
-<div class="search-wrap">
-  <input id="q" type="text" placeholder="Search custom themes…" oninput="filter(this.value)">
-</div>
-
-<div class="grid">${cards}</div>
-
-<div id="toast"></div>
-
-<script>
-  const vscode = acquireVsCodeApi();
-
-  function apply(label) {
-    vscode.postMessage({ type: 'apply', label });
-    showToast('Applied: ' + label.replace(/^Forest Ash\\s*/i,''));
-  }
-  function del(label) {
-    vscode.postMessage({ type: 'delete', label });
-  }
-  function exportTheme(label) {
-    vscode.postMessage({ type: 'export', label });
-  }
-  function gen() {
-    vscode.postMessage({ type: 'generate' });
-  }
-
-  let toastTimer;
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
-  }
-
-  function filter(q) {
-    const lq = q.trim().toLowerCase();
-    document.querySelectorAll('.card').forEach(card => {
-      const match = !lq || card.dataset.label.toLowerCase().includes(lq);
-      card.classList.toggle('hidden', !match);
-    });
-  }
-</script>
-</body>
-</html>`;
-}
+// ─── Custom Themes sidebar — Android M3 webview with live 2026 shell cards ───
 
 class CustomThemesProvider {
   constructor(context) {
@@ -750,9 +422,11 @@ class CustomThemesProvider {
     view.webview.onDidReceiveMessage(async message => {
       switch (message.type) {
         case 'apply':
+          if (!message.label) break;
           await vscode.workspace.getConfiguration('workbench').update(
             'colorTheme', message.label, vscode.ConfigurationTarget.Global
           );
+          await recordThemeUse(this.context, message.label);
           paletteViewProvider?.refresh();
           this.refresh();
           break;
@@ -761,6 +435,18 @@ class CustomThemesProvider {
           break;
         case 'export':
           await cmdExportCustomTheme(this.context, message.label);
+          break;
+        case 'duplicate':
+          await cmdDuplicateCustomTheme(this.context, message.label);
+          break;
+        case 'rename':
+          await cmdRenameCustomTheme(this.context, message.label);
+          break;
+        case 'studio':
+          await themePreviewProvider?.showStudio(message.label);
+          break;
+        case 'import':
+          await cmdImportCustomTheme(this.context);
           break;
         case 'generate':
           await cmdGenerateTheme(this.context);
@@ -773,7 +459,20 @@ class CustomThemesProvider {
 
   _render() {
     if (!this.view?.webview) return;
-    const customs     = getCustomThemes(this.context);
+    const customs = getCustomThemes(this.context).map(meta => {
+      try {
+        const filePath = themeFilePath(meta.fileName);
+        if (fs.existsSync(filePath)) {
+          const themeJson = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+          return {
+            ...meta,
+            colors: themeJson.colors || {},
+            syntax: extractSyntaxColors(themeJson),
+          };
+        }
+      } catch (_) { /* fall back to meta defaults */ }
+      return meta;
+    });
     const activeLabel = getActiveThemeLabel();
     this.view.webview.html = buildSidebarCustomThemesHtml(customs, activeLabel);
   }
@@ -783,330 +482,20 @@ class CustomThemesProvider {
   }
 }
 
-// ─── Palette sidebar — self-contained HTML builder ────────────────────────────
-//
-// Builds the color-tile grid directly in JS so the sidebar view never depends
-// on buildPaletteInspectorHtml from themeWebviews.js.  Every key-value pair
-// from the theme's `colors` map becomes a clickable swatch tile.
-
-const PALETTE_GROUPS = [
-  { prefix: 'editor.background',       label: 'Editor BG'      },
-  { prefix: 'editor.foreground',       label: 'Editor FG'      },
-  { prefix: 'editor',                  label: 'Editor'         },
-  { prefix: 'editorCursor',            label: 'Cursor'         },
-  { prefix: 'editorLineNumber',        label: 'Line Numbers'   },
-  { prefix: 'editorGutter',            label: 'Gutter'         },
-  { prefix: 'editorGroup',             label: 'Editor Groups'  },
-  { prefix: 'editorWidget',            label: 'Widgets'        },
-  { prefix: 'editorSuggestWidget',     label: 'Suggest'        },
-  { prefix: 'editorHoverWidget',       label: 'Hover'          },
-  { prefix: 'editorError',             label: 'Errors'         },
-  { prefix: 'editorWarning',           label: 'Warnings'       },
-  { prefix: 'editorInfo',              label: 'Info'           },
-  { prefix: 'editorIndentGuide',       label: 'Indent Guides'  },
-  { prefix: 'editorBracketMatch',      label: 'Bracket Match'  },
-  { prefix: 'editorOverviewRuler',     label: 'Overview Ruler' },
-  { prefix: 'tab',                     label: 'Tabs'           },
-  { prefix: 'titleBar',                label: 'Title Bar'      },
-  { prefix: 'statusBar',               label: 'Status Bar'     },
-  { prefix: 'activityBar',             label: 'Activity Bar'   },
-  { prefix: 'sideBar',                 label: 'Side Bar'       },
-  { prefix: 'panel',                   label: 'Panel'          },
-  { prefix: 'terminal',                label: 'Terminal'       },
-  { prefix: 'button',                  label: 'Buttons'        },
-  { prefix: 'input',                   label: 'Inputs'         },
-  { prefix: 'list',                    label: 'Lists'          },
-  { prefix: 'dropdown',                label: 'Dropdowns'      },
-  { prefix: 'focusBorder',             label: 'Focus'          },
-  { prefix: 'selection',               label: 'Selection'      },
-  { prefix: 'textLink',                label: 'Links'          },
-  { prefix: 'badge',                   label: 'Badges'         },
-  { prefix: 'progressBar',             label: 'Progress'       },
-  { prefix: 'scrollbar',               label: 'Scrollbar'      },
-  { prefix: 'scrollbarSlider',         label: 'Scrollbar Slider'},
-  { prefix: 'minimap',                 label: 'Minimap'        },
-  { prefix: 'gitDecoration',           label: 'Git'            },
-  { prefix: 'notifications',           label: 'Notifications'  },
-  { prefix: 'notificationCenter',      label: 'Notification Center' },
-  { prefix: 'pickerGroup',             label: 'Picker'         },
-  { prefix: 'quickInput',              label: 'Quick Input'    },
-  { prefix: 'menu',                    label: 'Menus'          },
-  { prefix: 'breadcrumb',              label: 'Breadcrumbs'    },
-  { prefix: 'settings',                label: 'Settings'       },
-  { prefix: 'debugToolBar',            label: 'Debug Toolbar'  },
-  { prefix: 'debugConsole',            label: 'Debug Console'  },
-  { prefix: 'peekView',                label: 'Peek View'      },
-  { prefix: 'merge',                   label: 'Merge'          },
-  { prefix: 'charts',                  label: 'Charts'         },
-  { prefix: 'toolbar',                 label: 'Toolbar'        },
-];
-
-/**
- * Group a flat { key: hex } colors map into labeled buckets.
- * Each color ends up in exactly one bucket (longest matching prefix wins).
- * Anything unmatched goes into "Other".
- */
-function groupColors(colors) {
-  // Sort prefixes longest-first so specific keys beat general ones
-  const sortedGroups = PALETTE_GROUPS.slice().sort(
-    (a, b) => b.prefix.length - a.prefix.length
-  );
-
-  const buckets = new Map(); // label → [{key, value}]
-  const used    = new Set();
-
-  for (const { prefix, label } of sortedGroups) {
-    const entries = Object.entries(colors).filter(
-      ([k, v]) => !used.has(k) && k.startsWith(prefix) && v && typeof v === 'string'
-    );
-    if (!entries.length) continue;
-    entries.forEach(([k]) => used.add(k));
-    buckets.set(label, entries.map(([key, value]) => ({ key, value })));
-  }
-
-  // Anything left
-  const other = Object.entries(colors).filter(([k, v]) => !used.has(k) && v && typeof v === 'string');
-  if (other.length) {
-    buckets.set('Other', other.map(([key, value]) => ({ key, value })));
-  }
-
-  return buckets;
-}
-
 /**
  * Returns true when the hex color (ignoring alpha) is "light enough"
  * that dark text should be used on top.
  */
 function isLightColor(hex) {
   try {
-    // Strip alpha channel characters (#RRGGBBAA → #RRGGBB)
     const clean = hex.slice(0, 7);
     const r = parseInt(clean.slice(1, 3), 16);
     const g = parseInt(clean.slice(3, 5), 16);
     const b = parseInt(clean.slice(5, 7), 16);
-    // Perceived luminance
     return (0.299 * r + 0.587 * g + 0.114 * b) > 165;
   } catch (_) {
     return false;
   }
-}
-
-function buildSidebarPaletteHtml(themeLabel, colors) {
-  const esc = s => String(s).replace(/[&<>"']/g, m =>
-    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]
-  );
-
-  // ── Empty / loading states ──────────────────────────────────────────────
-  if (!colors || Object.keys(colors).length === 0) {
-    return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
-<style>
-  body{margin:0;padding:20px 16px;font-family:var(--vscode-font-family);
-       color:var(--vscode-foreground);background:transparent;font-size:12px;}
-  .msg{opacity:.7;font-style:italic;}
-</style></head><body>
-<p class="msg">No color palette available for "<strong>${esc(themeLabel)}</strong>".<br>
-Switch to a theme and the palette will refresh automatically.</p>
-</body></html>`;
-  }
-
-  const buckets = groupColors(colors);
-  const totalColors = Object.keys(colors).length;
-
-  // ── Build tile sections ──────────────────────────────────────────────────
-  let sections = '';
-  for (const [groupLabel, entries] of buckets) {
-    const tiles = entries.map(({ key, value }) => {
-      // Normalise: strip alpha for the swatch bg, keep full value for label
-      const swatchColor = value.length > 7 ? value.slice(0, 7) : value;
-      const textColor   = isLightColor(swatchColor) ? '#1a1a1a' : '#f0f0f0';
-      const shortName   = key.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\./g, ' › ');
-      return `<div class="tile" title="${esc(key)}\n${esc(value)}"
-                   data-value="${esc(value)}"
-                   style="background:${esc(swatchColor)};color:${textColor};"
-                   onclick="copy('${esc(value)}')">
-        <span class="tile-hex">${esc(value.toUpperCase())}</span>
-        <span class="tile-name">${esc(shortName)}</span>
-      </div>`;
-    }).join('');
-
-    sections += `
-      <section>
-        <h3 class="group-label">${esc(groupLabel)} <span class="count">${entries.length}</span></h3>
-        <div class="grid">${tiles}</div>
-      </section>`;
-  }
-
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
-<style>
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    font-family:var(--vscode-font-family,system-ui,sans-serif);
-    font-size:11px;
-    color:var(--vscode-foreground);
-    background:transparent;
-    padding:0 0 24px;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  /* ── header ── */
-  .header{
-    position:sticky;top:0;z-index:10;
-    background:var(--vscode-sideBar-background,#252526);
-    border-bottom:1px solid var(--vscode-panel-border,#3c3c3c);
-    padding:10px 12px 8px;
-  }
-  .header h2{
-    font-size:12px;font-weight:600;
-    color:var(--vscode-foreground);
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .header .meta{
-    font-size:10px;opacity:.55;margin-top:2px;
-  }
-
-  /* ── search ── */
-  .search-wrap{padding:8px 10px 4px;}
-  .search-wrap input{
-    width:100%;
-    padding:5px 8px;
-    font-size:11px;
-    background:var(--vscode-input-background,#3c3c3c);
-    color:var(--vscode-input-foreground,#ccc);
-    border:1px solid var(--vscode-input-border,#555);
-    border-radius:3px;
-    outline:none;
-  }
-  .search-wrap input:focus{
-    border-color:var(--vscode-focusBorder,#007acc);
-  }
-
-  /* ── sections ── */
-  section{padding:6px 10px 2px;}
-  .group-label{
-    font-size:10px;font-weight:600;letter-spacing:.04em;
-    text-transform:uppercase;
-    color:var(--vscode-descriptionForeground,#888);
-    margin:8px 0 5px;
-    display:flex;align-items:center;gap:5px;
-  }
-  .count{
-    font-weight:400;font-size:9px;
-    opacity:.6;letter-spacing:0;text-transform:none;
-  }
-
-  /* ── tile grid ── */
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(72px,1fr));
-    gap:5px;
-    margin-bottom:4px;
-  }
-  .tile{
-    border-radius:5px;
-    padding:7px 5px 5px;
-    cursor:pointer;
-    display:flex;flex-direction:column;align-items:center;
-    min-height:52px;
-    border:1px solid rgba(255,255,255,.08);
-    transition:transform .1s,box-shadow .1s;
-    overflow:hidden;
-    position:relative;
-  }
-  .tile:hover{
-    transform:scale(1.06);
-    box-shadow:0 3px 10px rgba(0,0,0,.45);
-    z-index:1;
-  }
-  .tile:active{transform:scale(.97);}
-  .tile-hex{
-    font-size:9px;font-weight:700;
-    letter-spacing:.03em;
-    margin-bottom:3px;
-    text-shadow:0 1px 2px rgba(0,0,0,.4);
-  }
-  .tile-name{
-    font-size:8.5px;
-    text-align:center;
-    line-height:1.3;
-    opacity:.85;
-    word-break:break-all;
-    display:-webkit-box;
-    -webkit-line-clamp:2;
-    -webkit-box-orient:vertical;
-    overflow:hidden;
-  }
-
-  /* ── toast ── */
-  #toast{
-    position:fixed;bottom:14px;left:50%;transform:translateX(-50%) translateY(20px);
-    background:var(--vscode-badge-background,#4d4d4d);
-    color:var(--vscode-badge-foreground,#fff);
-    padding:4px 12px;border-radius:20px;
-    font-size:10px;pointer-events:none;
-    opacity:0;transition:opacity .2s,transform .2s;
-  }
-  #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-
-  /* ── hidden by filter ── */
-  .tile.hidden{display:none;}
-  section.empty{display:none;}
-</style>
-</head>
-<body>
-
-<div class="header">
-  <h2>${esc(themeLabel)}</h2>
-  <div class="meta">${totalColors} colors</div>
-</div>
-
-<div class="search-wrap">
-  <input id="search" type="text" placeholder="Filter by name or hex…" oninput="filterTiles(this.value)">
-</div>
-
-${sections}
-
-<div id="toast">Copied!</div>
-
-<script>
-  const vscode = acquireVsCodeApi();
-
-  function copy(value) {
-    vscode.postMessage({ type: 'copy', value });
-    showToast(value);
-  }
-
-  let toastTimer;
-  function showToast(text) {
-    const t = document.getElementById('toast');
-    t.textContent = 'Copied ' + text;
-    t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 1600);
-  }
-
-  function filterTiles(query) {
-    const q = query.trim().toLowerCase();
-    document.querySelectorAll('.tile').forEach(tile => {
-      const match = !q
-        || tile.title.toLowerCase().includes(q)
-        || (tile.dataset.value || '').toLowerCase().includes(q);
-      tile.classList.toggle('hidden', !match);
-    });
-    // Hide sections where all tiles are hidden
-    document.querySelectorAll('section').forEach(sec => {
-      const anyVisible = [...sec.querySelectorAll('.tile')].some(t => !t.classList.contains('hidden'));
-      sec.classList.toggle('empty', !anyVisible);
-    });
-  }
-</script>
-</body>
-</html>`;
 }
 
 // ─── Palette sidebar view provider ───────────────────────────────────────────
@@ -1117,22 +506,14 @@ class PaletteViewProvider {
     this.view    = null;
   }
 
-  /**
-   * VS Code calls this once when the user first expands the view.
-   * It MUST set webview.html synchronously (or very quickly) — if we leave
-   * it blank VS Code may display the "no data provider" placeholder instead.
-   */
   resolveWebviewView(view) {
     this.view = view;
 
     view.webview.options = {
       enableScripts: true,
-      // retainContextWhenHidden keeps the webview alive when the panel is
-      // collapsed / another sidebar view is shown, so tiles don't reset.
       retainContextWhenHidden: true,
     };
 
-    // Set HTML immediately (loading state) — this clears the VS Code placeholder
     view.webview.html = buildSidebarPaletteHtml(
       getActiveThemeLabel() || 'Active Theme', null
     );
@@ -1141,14 +522,14 @@ class PaletteViewProvider {
       if (message.type === 'copy' && message.value) {
         await vscode.env.clipboard.writeText(message.value);
         vscode.window.showInformationMessage(`Copied ${message.value}`);
+      } else if (message.type === 'exportCss') {
+        await cmdExportPaletteCss(this.context);
       }
     });
 
-    // Populate tiles asynchronously without blocking resolveWebviewView
     this._load();
   }
 
-  /** Internal: fetch theme colors and render tiles. */
   async _load() {
     const themeLabel = getActiveThemeLabel() || 'Active Theme';
     let theme = null;
@@ -1160,11 +541,10 @@ class PaletteViewProvider {
         console.error('[ForestAsh] palette _load error:', err?.message || err);
       }
       if (theme?.colors && Object.keys(theme.colors).length > 0) break;
-      // Short delay then retry (extensions may still be activating)
       await new Promise(r => setTimeout(r, 300));
     }
 
-    if (!this.view?.webview) return; // view was disposed while we were waiting
+    if (!this.view?.webview) return;
 
     this.view.webview.html = buildSidebarPaletteHtml(
       themeLabel,
@@ -1172,7 +552,6 @@ class PaletteViewProvider {
     );
   }
 
-  /** Public: called externally when the theme changes. */
   async refresh() {
     if (!this.view?.webview) return;
     await this._load();
@@ -1554,7 +933,7 @@ async function cmdDeleteCustomTheme(context, themeArg = null) {
   );
   if (confirm !== 'Delete') return;
 
-  deleteCustomMeta(context, picked.themeData.label);
+  await deleteCustomMeta(context, picked.themeData.label);
   customThemesProvider?.refresh();
 
   const reload = await vscode.window.showInformationMessage(
@@ -2101,7 +1480,7 @@ async function cmdAccessibilityReport(context) {
     ['Selection', theme.colors?.['editor.selectionBackground'], bg],
     ['Errors', theme.colors?.['editorError.foreground'], bg],
   ].filter(([, fg]) => fg).map(([name, fg, background]) =>
-    `${name}: ${chroma.contrast(fg, background).toFixed(2)}:1`
+    `${name}: ${chroma.contrast(blendOver(background, fg).hex(), background).toFixed(2)}:1`
   );
   vscode.window.showInformationMessage(`Accessibility · ${label}\n${rows.join(' · ')}`);
 }
@@ -2237,278 +1616,7 @@ async function cmdSetWorkspaceTheme(context) {
   vscode.window.showInformationMessage(`Workspace theme set to "${active}".`);
 }
 
-// ─── Theme Preview ────────────────────────────────────────────────────────────
-
-// ─── Theme Preview — sidebar webview ─────────────────────────────────────────
-
-function buildSidebarPreviewHtml(cards, activeLabel) {
-  const esc = s => String(s).replace(/[&<>"']/g, m =>
-    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]
-  );
-
-  if (!cards || cards.length === 0) {
-    return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
-<style>body{margin:0;padding:20px 14px;font-family:var(--vscode-font-family);color:var(--vscode-foreground);background:transparent;font-size:12px;}.msg{opacity:.65;font-style:italic;}</style>
-</head><body><p class="msg">Loading themes…</p></body></html>`;
-  }
-
-  // Split dark / light
-  const darkCards  = cards.filter(c => c.typeLabel === 'Dark');
-  const lightCards = cards.filter(c => c.typeLabel === 'Light');
-
-  const renderCard = c => {
-    const isActive = c.label === activeLabel;
-    // 5-swatch strip from syntax colors
-    const swatches = Object.values(c.syntax).slice(0, 5).map(col =>
-      `<span class="sw" style="background:${esc(col)}"></span>`
-    ).join('');
-    // Mini code preview lines
-    const codeLine = (color, text, w) =>
-      `<div class="cl"><span style="width:${w}%;background:${esc(color)};opacity:.85"></span></div>`;
-    const lines = [
-      codeLine(c.syntax.keyword || c.accent, 'kw', 32),
-      codeLine(c.syntax.string  || c.accent, 'st', 55),
-      codeLine(c.syntax.comment || c.fg,     'cm', 44),
-      codeLine(c.syntax.func    || c.accent, 'fn', 38),
-      codeLine(c.fg,                         'tx', 60),
-    ].join('');
-
-    return `<div class="card${isActive ? ' active' : ''}"
-               data-label="${esc(c.label)}"
-               style="--bg:${esc(c.bg)};--fg:${esc(c.fg)};--ac:${esc(c.accent)};"
-               onclick="apply('${esc(c.label)}')">
-
-      <!-- mini editor mockup -->
-      <div class="preview" style="background:${esc(c.bg)}">
-        <div class="titlebar" style="background:${esc(c.bg)};border-bottom:1px solid ${esc(c.accent)}22;">
-          <span class="dot" style="background:#ff5f57"></span>
-          <span class="dot" style="background:#febc2e"></span>
-          <span class="dot" style="background:#28c840"></span>
-          <span class="tab" style="color:${esc(c.fg)};border-bottom:2px solid ${esc(c.accent)};">
-            ${esc(c.label.replace('Forest Ash ', ''))}
-          </span>
-        </div>
-        <div class="code-area">
-          <div class="gutter">
-            ${[1,2,3,4,5].map(n => `<div class="ln" style="color:${esc(c.fg)}44">${n}</div>`).join('')}
-          </div>
-          <div class="lines">${lines}</div>
-        </div>
-        <div class="statusbar" style="background:${esc(c.accent)}cc;">
-          <span style="color:${esc(c.bg)};font-size:8px;padding:0 6px;opacity:.9;">
-            ${esc(c.typeLabel)}
-          </span>
-        </div>
-      </div>
-
-      <!-- card footer -->
-      <div class="footer" style="background:${esc(c.bg)}ee;">
-        <div class="name" style="color:${esc(c.fg)};">${esc(c.label.replace('Forest Ash ', ''))}</div>
-        <div class="swatches">${swatches}</div>
-        ${isActive
-          ? `<div class="badge active-badge" style="background:${esc(c.accent)}33;color:${esc(c.accent)};">● Active</div>`
-          : `<button class="apply-btn" style="background:${esc(c.accent)};color:${esc(c.bg)};" onclick="event.stopPropagation();apply('${esc(c.label)}')">Apply</button>`
-        }
-      </div>
-    </div>`;
-  };
-
-  const section = (title, cardList) => cardList.length === 0 ? '' : `
-    <div class="section-head">${esc(title)} <span class="sect-count">${cardList.length}</span></div>
-    <div class="grid">${cardList.map(renderCard).join('')}</div>`;
-
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
-<style>
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    font-family:var(--vscode-font-family,system-ui,sans-serif);
-    font-size:11px;
-    color:var(--vscode-foreground);
-    background:transparent;
-    padding-bottom:24px;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  /* ── sticky header ── */
-  .header{
-    position:sticky;top:0;z-index:20;
-    background:var(--vscode-sideBar-background,#252526);
-    border-bottom:1px solid var(--vscode-panel-border,#3c3c3c);
-    padding:10px 12px 8px;
-  }
-  .header h2{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .header .meta{font-size:10px;opacity:.5;margin-top:2px;}
-
-  /* ── search ── */
-  .search-wrap{padding:8px 10px 2px;}
-  .search-wrap input{
-    width:100%;padding:5px 8px;font-size:11px;
-    background:var(--vscode-input-background,#3c3c3c);
-    color:var(--vscode-input-foreground,#ccc);
-    border:1px solid var(--vscode-input-border,#555);
-    border-radius:3px;outline:none;
-  }
-  .search-wrap input:focus{border-color:var(--vscode-focusBorder,#007acc);}
-
-  /* ── section heading ── */
-  .section-head{
-    font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-    color:var(--vscode-descriptionForeground,#888);
-    padding:10px 12px 5px;
-    display:flex;align-items:center;gap:5px;
-  }
-  .sect-count{font-weight:400;font-size:9px;opacity:.6;letter-spacing:0;text-transform:none;}
-
-  /* ── grid ── */
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(130px,1fr));
-    gap:8px;
-    padding:0 10px 4px;
-  }
-
-  /* ── card ── */
-  .card{
-    border-radius:8px;
-    overflow:hidden;
-    cursor:pointer;
-    border:1.5px solid var(--vscode-panel-border,#3c3c3c);
-    transition:transform .15s,box-shadow .15s,border-color .15s;
-    background:var(--vscode-sideBar-background);
-  }
-  .card:hover{
-    transform:translateY(-3px);
-    box-shadow:0 6px 18px rgba(0,0,0,.5);
-    border-color:var(--bg, #555);
-  }
-  .card.active{
-    border-color:var(--ac,#007acc);
-    box-shadow:0 0 0 1px var(--ac,#007acc);
-  }
-  .card.hidden{display:none;}
-
-  /* ── mini editor mockup ── */
-  .preview{
-    height:88px;
-    display:flex;flex-direction:column;
-    overflow:hidden;
-  }
-  .titlebar{
-    display:flex;align-items:center;gap:4px;
-    padding:4px 6px;flex-shrink:0;
-  }
-  .dot{width:7px;height:7px;border-radius:50%;}
-  .tab{
-    font-size:8px;padding:0 5px 2px;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    max-width:80px;
-    opacity:.85;
-  }
-  .code-area{
-    display:flex;flex:1;overflow:hidden;padding:3px 0 2px;
-  }
-  .gutter{
-    display:flex;flex-direction:column;gap:2px;
-    padding:0 5px;flex-shrink:0;
-  }
-  .ln{font-size:7px;line-height:1;font-variant-numeric:tabular-nums;}
-  .lines{flex:1;display:flex;flex-direction:column;gap:3px;padding:0 4px;}
-  .cl{height:7px;border-radius:2px;overflow:hidden;}
-  .cl span{display:block;height:100%;border-radius:2px;}
-  .statusbar{height:10px;flex-shrink:0;display:flex;align-items:center;}
-
-  /* ── card footer ── */
-  .footer{
-    padding:6px 8px 7px;
-    display:flex;flex-direction:column;gap:4px;
-    border-top:1px solid rgba(255,255,255,.07);
-  }
-  .name{
-    font-size:10px;font-weight:600;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    opacity:.9;
-  }
-  .swatches{display:flex;gap:3px;}
-  .sw{
-    flex:1;height:5px;border-radius:2px;
-    min-width:0;
-  }
-  .apply-btn{
-    width:100%;margin-top:1px;
-    padding:4px 0;border:none;border-radius:4px;
-    font-size:10px;font-weight:600;cursor:pointer;
-    transition:opacity .15s;
-  }
-  .apply-btn:hover{opacity:.85;}
-  .active-badge{
-    width:100%;margin-top:1px;
-    padding:3px 0;border-radius:4px;
-    font-size:10px;font-weight:600;
-    text-align:center;
-  }
-
-  /* ── toast ── */
-  #toast{
-    position:fixed;bottom:12px;left:50%;transform:translateX(-50%) translateY(12px);
-    background:var(--vscode-badge-background,#4d4d4d);
-    color:var(--vscode-badge-foreground,#fff);
-    padding:4px 14px;border-radius:20px;
-    font-size:10px;pointer-events:none;
-    opacity:0;transition:opacity .2s,transform .2s;z-index:99;
-  }
-  #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-</style>
-</head>
-<body>
-
-<div class="header">
-  <h2>🎨 Theme Preview</h2>
-  <div class="meta">${cards.length} themes</div>
-</div>
-
-<div class="search-wrap">
-  <input id="q" type="text" placeholder="Search themes…" oninput="filter(this.value)">
-</div>
-
-${section('Dark', darkCards)}
-${section('Light', lightCards)}
-
-<div id="toast"></div>
-
-<script>
-  const vscode = acquireVsCodeApi();
-
-  function apply(label) {
-    vscode.postMessage({ type: 'applyTheme', label });
-    showToast('Applied: ' + label.replace('Forest Ash ', ''));
-  }
-
-  let toastTimer;
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
-  }
-
-  function filter(q) {
-    const lq = q.trim().toLowerCase();
-    document.querySelectorAll('.card').forEach(card => {
-      const match = !lq || card.dataset.label.toLowerCase().includes(lq);
-      card.classList.toggle('hidden', !match);
-    });
-  }
-</script>
-</body>
-</html>`;
-}
+// ─── Theme Preview — Android M3 sidebar webview & Theme Studio host ──────────
 
 class ThemePreviewProvider {
   constructor(context) {
@@ -2539,6 +1647,10 @@ class ThemePreviewProvider {
         );
         await recordThemeUse(this.context, message.label);
         paletteViewProvider?.refresh();
+      } else if (message.type === 'openStudio') {
+        await this.showStudio(message.label || null);
+      } else if (message.type === 'randomTheme') {
+        await cmdRandomTheme(this.context);
       } else if (message.type === 'copy' && message.value) {
         await vscode.env.clipboard.writeText(message.value);
       } else if (message.type === 'generate') {
@@ -2644,20 +1756,37 @@ class ThemePreviewProvider {
       try {
         const themeJson = await readAnyThemeJsonByLabel(this.context, theme.label);
         if (!themeJson) continue;
-        const colors = themeJson.colors || {};
-        const bg     = colors['editor.background'] || (themeJson.type === 'light' ? '#f5f5f5' : '#1e1e1e');
-        const fg     = colors['editor.foreground'] || (themeJson.type === 'light' ? '#333' : '#ccc');
-        const accent = colors['textLink.foreground'] || colors['editorCursor.foreground'] || fg;
-        const syntax = extractSyntaxColors(themeJson);
-        cards.push({ label: theme.label, bg, fg, accent, syntax, typeLabel: themeJson.type === 'light' ? 'Light' : 'Dark' });
+        const colors   = themeJson.colors || {};
+        const isLight  = themeJson.type === 'light';
+        const bg       = colors['editor.background'] || (isLight ? '#f5f5f5' : '#1e1e1e');
+        const fg       = colors['editor.foreground'] || (isLight ? '#333333' : '#cccccc');
+        const accent   = colors['textLink.foreground'] || colors['editorCursor.foreground'] || fg;
+        const sideBg   = colors['sideBar.background'] || bg;
+        const cmdBg    = colors['commandCenter.background'] || (isLight ? '#ffffff' : bg);
+        const border   = colors['sideBar.border'] || colors['panel.border'] || (isLight ? '#d4dcd8' : '#28332f');
+        const lineHl   = colors['editor.lineHighlightBackground'] || sideBg;
+        const muted    = colors['editorLineNumber.foreground'] || fg;
+        const statusBg = colors['statusBar.background'] || sideBg;
+        const statusFg = colors['statusBar.foreground'] || fg;
+        const buttonBg = colors['button.background'] || accent;
+        const syntax   = extractSyntaxColors(themeJson);
+        cards.push({
+          label: theme.label,
+          bg, fg, accent, sideBg, cmdBg, border, lineHl, muted, statusBg, statusFg, buttonBg,
+          syntax,
+          mood: THEME_MOODS[theme.label] || '',
+          typeLabel: isLight ? 'Light' : 'Dark',
+        });
       } catch (_) {}
     }
 
     if (!this.view?.webview) return;
-    this.view.webview.html = buildSidebarPreviewHtml(cards, activeLabel);
+    this.view.webview.html = buildSidebarPreviewHtml(cards, activeLabel, {
+      favorites: getFavorites(this.context),
+    });
   }
 
-  async showStudio() {
+  async showStudio(initialLabel = null) {
     if (!this.studioPanel) {
       this.studioPanel = vscode.window.createWebviewPanel(
         'forestAsh.themeStudio',
@@ -2671,13 +1800,16 @@ class ThemePreviewProvider {
         this.studioWebview = null;
       }, null, []);
       this.studioWebview.onDidReceiveMessage(message => this._handleStudioMessage(message));
+    } else {
+      this.studioPanel.reveal(vscode.ViewColumn.Beside, false);
     }
 
     const themes = await getStudioThemes(this.context);
     this.studioPanel.webview.html = buildThemeStudioHtml(
       themes,
       getFavorites(this.context),
-      this.context.globalState.get(RECENT_STATE_KEY, [])
+      this.context.globalState.get(RECENT_STATE_KEY, []),
+      { initialTheme: initialLabel || getActiveThemeLabel() }
     );
     return true;
   }
@@ -3257,21 +2389,24 @@ async function cmdExportAllThemes(context) {
 
 // ─── Rename Custom Theme ──────────────────────────────────────────────────────
 
-async function cmdRenameCustomTheme(context) {
+async function cmdRenameCustomTheme(context, themeArg = null) {
   const customs = getCustomThemes(context);
   if (!customs.length) {
     vscode.window.showInformationMessage('No custom themes to rename.');
     return;
   }
 
-  const picked = await vscode.window.showQuickPick(
-    customs.map(t => ({
-      label:       t.label,
-      description: `${t.isDark ? '$(moon) Dark' : '$(sun) Light'} · ${t.baseColor}`,
-      meta:        t,
-    })),
-    { title: 'Forest Ash: Rename Custom Theme — Step 1 of 2', placeHolder: 'Choose a theme to rename' }
-  );
+  const direct = resolveCustomThemeMeta(customs, themeArg);
+  const picked = direct
+    ? { meta: direct }
+    : await vscode.window.showQuickPick(
+        customs.map(t => ({
+          label:       t.label,
+          description: `${t.isDark ? '$(moon) Dark' : '$(sun) Light'} · ${t.baseColor}`,
+          meta:        t,
+        })),
+        { title: 'Forest Ash: Rename Custom Theme — Step 1 of 2', placeHolder: 'Choose a theme to rename' }
+      );
   if (!picked) return;
 
   const newName = await vscode.window.showInputBox({
@@ -3301,7 +2436,7 @@ async function cmdRenameCustomTheme(context) {
   }
 
   // Update package.json
-  unpatchPackageJson(oldMeta.label);
+  await unpatchPackageJson(oldMeta.label);
   await patchPackageJson(newMeta);
 
   // Update state
@@ -3321,21 +2456,24 @@ async function cmdRenameCustomTheme(context) {
 
 // ─── Duplicate Custom Theme ───────────────────────────────────────────────────
 
-async function cmdDuplicateCustomTheme(context) {
+async function cmdDuplicateCustomTheme(context, themeArg = null) {
   const customs = getCustomThemes(context);
   if (!customs.length) {
     vscode.window.showInformationMessage('No custom themes to duplicate.');
     return;
   }
 
-  const picked = await vscode.window.showQuickPick(
-    customs.map(t => ({
-      label:       t.label,
-      description: `${t.isDark ? '$(moon) Dark' : '$(sun) Light'} · ${t.baseColor}`,
-      meta:        t,
-    })),
-    { title: 'Forest Ash: Duplicate Custom Theme — Step 1 of 2', placeHolder: 'Choose a theme to duplicate' }
-  );
+  const direct = resolveCustomThemeMeta(customs, themeArg);
+  const picked = direct
+    ? { meta: direct }
+    : await vscode.window.showQuickPick(
+        customs.map(t => ({
+          label:       t.label,
+          description: `${t.isDark ? '$(moon) Dark' : '$(sun) Light'} · ${t.baseColor}`,
+          meta:        t,
+        })),
+        { title: 'Forest Ash: Duplicate Custom Theme — Step 1 of 2', placeHolder: 'Choose a theme to duplicate' }
+      );
   if (!picked) return;
 
   const srcMeta = picked.meta;
@@ -3375,7 +2513,7 @@ async function cmdDuplicateCustomTheme(context) {
   }
 
   const newMeta = { ...srcMeta, label, safeId, fileName, generatedAt: timestamp };
-  patchPackageJson(newMeta);
+  await patchPackageJson(newMeta);
   await saveCustomMeta(context, newMeta);
   customThemesProvider?.refresh();
 

@@ -1,29 +1,29 @@
 # Forest Ash Theme — Warp Terminal
-# Generated: 2026-07-19
+# Generated: 2026-12-16
 # Usage: save as  ~/.warp/themes/forest-ash.yaml
 #        then in Warp: Settings → Appearance → Themes → forest-ash
 
 name: "Forest Ash Sumi Moon Light"
-accent: "#353041"
+accent: "#563B8E"
 background: "#F6F6F8"
-foreground: "#353041"
+foreground: "#332E3F"
 details: "lighter"
 terminal_colors:
   normal:
-    black:   "#342EC6"
-    red:     "#A63A62"
-    green:   "#397F57"
-    yellow:  "#A38133"
-    blue:    "#3C5E9A"
-    magenta: "#6B469B"
-    cyan:    "#417B8B"
-    white:   "#23388A"
+    black:   "#353C42"
+    red:     "#AE345B"
+    green:   "#28724B"
+    yellow:  "#8A6714"
+    blue:    "#30548F"
+    magenta: "#693E96"
+    cyan:    "#276B7E"
+    white:   "#5A636B"
   bright:
-    black:   "#295BCD"
-    red:     "#C94073"
-    green:   "#41AA6E"
-    yellow:  "#CC9D33"
-    blue:    "#4170C3"
-    magenta: "#8355BE"
-    cyan:    "#479FB8"
-    white:   "#DD5080"
+    black:   "#5C666E"
+    red:     "#A4244D"
+    green:   "#1B663E"
+    yellow:  "#7A590A"
+    blue:    "#214784"
+    magenta: "#5C2D8D"
+    cyan:    "#1A5E72"
+    white:   "#454E56"

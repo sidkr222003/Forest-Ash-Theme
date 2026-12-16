@@ -1,5 +1,5 @@
 // Forest Ash Theme — Windows Terminal Color Scheme
-// Generated: 2026-07-19
+// Generated: 2026-12-16
 // Usage:
 //   1. Open Windows Terminal Settings (Ctrl+,)
 //   2. Click "Open JSON file" at bottom left
@@ -16,23 +16,23 @@
         "background": "#111417",
         "foreground": "#D7DDD7",
         "cursorColor": "#86BFA8",
-        "selectionBackground": "#294B43",
-        "black": "#1C2122",
-        "red": "#C07878",
+        "selectionBackground": "#344843",
+        "black": "#25282A",
+        "red": "#CF8484",
         "green": "#83B89D",
-        "yellow": "#BBA876",
-        "blue": "#7BA0B8",
-        "purple": "#AA8EBE",
+        "yellow": "#C5B07A",
+        "blue": "#7BA4BC",
+        "purple": "#B294C4",
         "cyan": "#7DBBB0",
         "white": "#D7DDD7",
-        "brightBlack": "#525657",
-        "brightRed": "#CE9696",
-        "brightGreen": "#9EC8B3",
-        "brightYellow": "#CABB94",
-        "brightBlue": "#98B5C8",
-        "brightPurple": "#BDA7CC",
-        "brightCyan": "#9ACAC1",
-        "brightWhite": "#DAE0DA"
+        "brightBlack": "#646969",
+        "brightRed": "#E0A1A1",
+        "brightGreen": "#9CCDB4",
+        "brightYellow": "#D7C596",
+        "brightBlue": "#95BAD0",
+        "brightPurple": "#C8AED8",
+        "brightCyan": "#97CFC5",
+        "brightWhite": "#E9ECE9"
     }
   ]
 }

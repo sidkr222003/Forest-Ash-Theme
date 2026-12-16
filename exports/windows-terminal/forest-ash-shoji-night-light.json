@@ -1,5 +1,5 @@
 // Forest Ash Theme — Windows Terminal Color Scheme
-// Generated: 2026-07-19
+// Generated: 2026-12-16
 // Usage:
 //   1. Open Windows Terminal Settings (Ctrl+,)
 //   2. Click "Open JSON file" at bottom left
@@ -14,25 +14,25 @@
     {
         "name": "Forest Ash Shoji Night Light",
         "background": "#F6F8F9",
-        "foreground": "#2E3C42",
-        "cursorColor": "#2E3C42",
-        "selectionBackground": "#BFD9E3",
-        "black": "#3CF200",
-        "red": "#16FE02",
-        "green": "#397F61",
-        "yellow": "#A38C33",
-        "blue": "#3985CF",
-        "purple": "#5F469B",
-        "cyan": "#41818B",
-        "white": "#7154FD",
-        "brightBlack": "#7E27CA",
-        "brightRed": "#8C97FF",
-        "brightGreen": "#41AA7D",
-        "brightYellow": "#CCAD33",
-        "brightBlue": "#550A95",
-        "brightPurple": "#A75FD6",
-        "brightCyan": "#47A8B8",
-        "brightWhite": "#1BC290"
+        "foreground": "#2B3940",
+        "cursorColor": "#1F6A85",
+        "selectionBackground": "#C7D9E0",
+        "black": "#353C42",
+        "red": "#B33642",
+        "green": "#267354",
+        "yellow": "#896B14",
+        "blue": "#2B6594",
+        "purple": "#5E4094",
+        "cyan": "#21727D",
+        "white": "#5A636B",
+        "brightBlack": "#5C666E",
+        "brightRed": "#AA2632",
+        "brightGreen": "#196647",
+        "brightYellow": "#795D0A",
+        "brightBlue": "#1D5889",
+        "brightPurple": "#502F8C",
+        "brightCyan": "#15656F",
+        "brightWhite": "#454E56"
     }
   ]
 }

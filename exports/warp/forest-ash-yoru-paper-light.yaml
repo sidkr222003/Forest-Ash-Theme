@@ -1,29 +1,29 @@
 # Forest Ash Theme — Warp Terminal
-# Generated: 2026-07-19
+# Generated: 2026-12-16
 # Usage: save as  ~/.warp/themes/forest-ash.yaml
 #        then in Warp: Settings → Appearance → Themes → forest-ash
 
 name: "Forest Ash Yoru Paper Light"
-accent: "#313F31"
+accent: "#236B52"
 background: "#F6F7F8"
-foreground: "#313F31"
+foreground: "#2B382D"
 details: "lighter"
 terminal_colors:
   normal:
-    black:   "#3A4044"
-    red:     "#A63A3A"
-    green:   "#397F5B"
-    yellow:  "#A38433"
-    blue:    "#3C759A"
-    magenta: "#77469B"
-    cyan:    "#418B7E"
-    white:   "#E9EDF1"
+    black:   "#353C42"
+    red:     "#B3363A"
+    green:   "#26734D"
+    yellow:  "#8A6914"
+    blue:    "#2B648A"
+    magenta: "#6E3D91"
+    cyan:    "#21756B"
+    white:   "#5A636B"
   bright:
-    black:   "#60686E"
-    red:     "#C94040"
-    green:   "#41AA74"
-    yellow:  "#CCA233"
-    blue:    "#4190C3"
-    magenta: "#9255BE"
-    cyan:    "#47B8A4"
-    white:   "#F7FAFD"
+    black:   "#5C666E"
+    red:     "#AA262A"
+    green:   "#196640"
+    yellow:  "#7A5B0A"
+    blue:    "#1D577E"
+    magenta: "#622C88"
+    cyan:    "#15675E"
+    white:   "#454E56"

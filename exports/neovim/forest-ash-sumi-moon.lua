@@ -1,5 +1,5 @@
 -- Forest Ash Theme — Neovim/Vim Lua Colorscheme
--- Generated: 2026-07-19
+-- Generated: 2026-12-16
 -- Usage: place in ~/.config/nvim/colors/forest-ash.lua
 --        then add  vim.cmd("colorscheme forest-ash")  to your init.lua
 -- Compatible with: Neovim 0.8+, Vim 9+ (via vim.api shim)
@@ -10,8 +10,8 @@ M.colors = {
   bg        = "#121217",
   fg        = "#DCD9E3",
   accent    = "#B9A9DD",
-  ui_bg     = "#15151C",
-  selection = "#3C3653",
+  ui_bg     = "#16161D",
+  selection = "#444053",
   comment   = "#878194",
   keyword   = "#C6AF7B",
   string    = "#AFA0D6",
@@ -29,30 +29,30 @@ function M.setup()
 
   -- ── Highlights ─────────────────────────────────────────────────────────────
   vim.api.nvim_set_hl(0, "Normal", { fg = "#DCD9E3", bg = "#121217" })
-  vim.api.nvim_set_hl(0, "NormalFloat", { fg = "#DCD9E3", bg = "#15151C" })
+  vim.api.nvim_set_hl(0, "NormalFloat", { fg = "#DCD9E3", bg = "#16161D" })
   vim.api.nvim_set_hl(0, "NormalNC", { fg = "#DCD9E3cc", bg = "#121217" })
   vim.api.nvim_set_hl(0, "CursorLine", { bg = "#12121730" })
   vim.api.nvim_set_hl(0, "CursorLineNr", { fg = "#DCD9E3", bold = true })
-  vim.api.nvim_set_hl(0, "LineNr", { fg = "#878194" })
-  vim.api.nvim_set_hl(0, "Visual", { bg = "#3C3653" })
-  vim.api.nvim_set_hl(0, "VisualNOS", { bg = "#3C3653" })
+  vim.api.nvim_set_hl(0, "LineNr", { fg = "#837E96" })
+  vim.api.nvim_set_hl(0, "Visual", { bg = "#444053" })
+  vim.api.nvim_set_hl(0, "VisualNOS", { bg = "#444053" })
   vim.api.nvim_set_hl(0, "Search", { fg = "#121217", bg = "#B9A9DD" })
   vim.api.nvim_set_hl(0, "IncSearch", { fg = "#121217", bg = "#C6AF7B" })
   vim.api.nvim_set_hl(0, "MatchParen", { fg = "#B9A9DD", bold = true })
-  vim.api.nvim_set_hl(0, "StatusLine", { fg = "#DCD9E3", bg = "#21202C" })
-  vim.api.nvim_set_hl(0, "StatusLineNC", { fg = "#DCD9E388", bg = "#15151C" })
-  vim.api.nvim_set_hl(0, "TabLine", { fg = "#DCD9E388", bg = "#15151C" })
+  vim.api.nvim_set_hl(0, "StatusLine", { fg = "#DCD9E3", bg = "#16161D" })
+  vim.api.nvim_set_hl(0, "StatusLineNC", { fg = "#DCD9E388", bg = "#16161D" })
+  vim.api.nvim_set_hl(0, "TabLine", { fg = "#DCD9E388", bg = "#16161D" })
   vim.api.nvim_set_hl(0, "TabLineSel", { fg = "#DCD9E3", bg = "#121217" })
-  vim.api.nvim_set_hl(0, "TabLineFill", { bg = "#15151C" })
-  vim.api.nvim_set_hl(0, "WinSeparator", { fg = "#36324A" })
-  vim.api.nvim_set_hl(0, "VertSplit", { fg = "#36324A" })
-  vim.api.nvim_set_hl(0, "Pmenu", { fg = "#DCD9E3", bg = "#15151C" })
+  vim.api.nvim_set_hl(0, "TabLineFill", { bg = "#16161D" })
+  vim.api.nvim_set_hl(0, "WinSeparator", { fg = "#302F37" })
+  vim.api.nvim_set_hl(0, "VertSplit", { fg = "#302F37" })
+  vim.api.nvim_set_hl(0, "Pmenu", { fg = "#DCD9E3", bg = "#16161D" })
   vim.api.nvim_set_hl(0, "PmenuSel", { fg = "#121217", bg = "#B9A9DD" })
-  vim.api.nvim_set_hl(0, "PmenuSbar", { bg = "#15151C" })
+  vim.api.nvim_set_hl(0, "PmenuSbar", { bg = "#16161D" })
   vim.api.nvim_set_hl(0, "PmenuThumb", { bg = "#B9A9DD" })
-  vim.api.nvim_set_hl(0, "SignColumn", { bg = "#15151C" })
-  vim.api.nvim_set_hl(0, "FoldColumn", { fg = "#878194", bg = "#15151C" })
-  vim.api.nvim_set_hl(0, "Folded", { fg = "#878194", bg = "#15151C" })
+  vim.api.nvim_set_hl(0, "SignColumn", { bg = "#16161D" })
+  vim.api.nvim_set_hl(0, "FoldColumn", { fg = "#878194", bg = "#16161D" })
+  vim.api.nvim_set_hl(0, "Folded", { fg = "#878194", bg = "#16161D" })
   vim.api.nvim_set_hl(0, "ErrorMsg", { fg = "#AFA0D6" })
   vim.api.nvim_set_hl(0, "WarningMsg", { fg = "#D2BEEA" })
   vim.api.nvim_set_hl(0, "Question", { fg = "#9BBCE6" })
@@ -116,22 +116,22 @@ function M.setup()
   vim.api.nvim_set_hl(0, "@tag.delimiter", { fg = "#DCD9E3" })
 
   -- ── Terminal colors ────────────────────────────────────────────────────────
-  vim.g.terminal_color_0     = "#1D1D24"
-  vim.g.terminal_color_8 = "#535359"
-  vim.g.terminal_color_1     = "#C7869E"
-  vim.g.terminal_color_9 = "#D3A1B3"
+  vim.g.terminal_color_0     = "#26262B"
+  vim.g.terminal_color_8 = "#68666E"
+  vim.g.terminal_color_1     = "#D189A2"
+  vim.g.terminal_color_9 = "#E1A6BB"
   vim.g.terminal_color_2     = "#9CC6AE"
-  vim.g.terminal_color_10 = "#B2D3C0"
+  vim.g.terminal_color_10 = "#B6DAC5"
   vim.g.terminal_color_3     = "#C6AF7B"
-  vim.g.terminal_color_11 = "#D3C198"
+  vim.g.terminal_color_11 = "#D8C497"
   vim.g.terminal_color_4     = "#8CA3CC"
-  vim.g.terminal_color_12 = "#A5B7D7"
+  vim.g.terminal_color_12 = "#A8BBDE"
   vim.g.terminal_color_5     = "#B294D8"
-  vim.g.terminal_color_13 = "#C3ACE1"
+  vim.g.terminal_color_13 = "#CAB3E7"
   vim.g.terminal_color_6     = "#8DBFCD"
-  vim.g.terminal_color_14 = "#A6CDD8"
+  vim.g.terminal_color_14 = "#A9D3DF"
   vim.g.terminal_color_7     = "#DCD9E3"
-  vim.g.terminal_color_15 = "#DFDCE5"
+  vim.g.terminal_color_15 = "#ECEAF0"
 end
 
 M.setup()

@@ -1,5 +1,5 @@
 // Forest Ash Theme — Zed Editor Theme
-// Generated: 2026-07-19
+// Generated: 2026-12-16
 // Usage: save as  ~/.config/zed/themes/forest-ash.json
 //        then in settings.json: "theme": "Forest Ash Sakura Charcoal Light"
 {
@@ -13,41 +13,41 @@
       "style": {
         "background": "#F8F6F8",
         "editor.background": "#F8F6F8",
-        "editor.foreground": "#412F39",
-        "editor.line_number": "#3F3139",
-        "editor.active_line_number": "#412F39",
-        "editor.selection.background": "#DDC5D160",
-        "editor.gutter.background": "#F2EEF1",
-        "editor.active_line.background": "#F2EEF140",
-        "editor.highlighted_line.background": "#F2EEF140",
-        "editor.invisible": "#3F3139",
-        "editor.document_highlight.read_background": "#412F3920",
-        "editor.document_highlight.write_background": "#412F3930",
-        "surface.background": "#F2EEF1",
-        "panel.background": "#F2EEF1",
-        "pane.focused_border": "#412F39",
-        "toolbar.background": "#F2EEF1",
-        "tab_bar.background": "#F2EEF1",
+        "editor.foreground": "#3E2C36",
+        "editor.line_number": "#7B6370",
+        "editor.active_line_number": "#3E2C36",
+        "editor.selection.background": "#E1CAD660",
+        "editor.gutter.background": "#F1EDF0",
+        "editor.active_line.background": "#F1EDF040",
+        "editor.highlighted_line.background": "#F1EDF040",
+        "editor.invisible": "#7B6370",
+        "editor.document_highlight.read_background": "#8E2D5B20",
+        "editor.document_highlight.write_background": "#8E2D5B30",
+        "surface.background": "#F1EDF0",
+        "panel.background": "#F1EDF0",
+        "pane.focused_border": "#8E2D5B",
+        "toolbar.background": "#F1EDF0",
+        "tab_bar.background": "#F1EDF0",
         "tab.active_background": "#F8F6F8",
-        "tab.inactive_background": "#F2EEF1",
-        "scrollbar_thumb.background": "#412F3940",
-        "scrollbar.track.background": "#F2EEF1",
-        "scrollbar.track.border": "#CAB0BE",
-        "status_bar.background": "#F2EEF0",
-        "title_bar.background": "#F2EEF1",
-        "title_bar.inactive_background": "#F2EEF1",
-        "border": "#CAB0BE",
-        "border.selected": "#412F39",
-        "border.focused": "#412F39",
-        "text": "#412F39",
-        "text.muted": "#996682",
-        "text.placeholder": "#3F3139",
-        "text.accent": "#412F39",
-        "text.disabled": "#3F3139",
+        "tab.inactive_background": "#F1EDF0",
+        "scrollbar_thumb.background": "#8E2D5B40",
+        "scrollbar.track.background": "#F1EDF0",
+        "scrollbar.track.border": "#D6D0D4",
+        "status_bar.background": "#F1EDF0",
+        "title_bar.background": "#F1EDF0",
+        "title_bar.inactive_background": "#F1EDF0",
+        "border": "#D6D0D4",
+        "border.selected": "#8E2D5B",
+        "border.focused": "#8E2D5B",
+        "text": "#3E2C36",
+        "text.muted": "#7E5A6E",
+        "text.placeholder": "#7B6370",
+        "text.accent": "#8E2D5B",
+        "text.disabled": "#7B6370",
         "link_text.hover": "#65294A",
         "syntax": {
           "comment": {
-            "color": "#996682",
+            "color": "#7E5A6E",
             "font_style": "italic"
           },
           "keyword": {
@@ -55,13 +55,13 @@
             "font_weight": 700
           },
           "operator": {
-            "color": "#412F39"
+            "color": "#3E2C36"
           },
           "string": {
             "color": "#863259"
           },
           "string.escape": {
-            "color": "#412F39"
+            "color": "#8E2D5B"
           },
           "number": {
             "color": "#7A2950"
@@ -116,21 +116,21 @@
             "color": "#3C2A34"
           },
           "embedded": {
-            "color": "#412F39"
+            "color": "#3E2C36"
           },
           "markup.heading": {
             "color": "#862857",
             "font_weight": 700
           },
           "markup.list": {
-            "color": "#412F39"
+            "color": "#3E2C36"
           },
           "markup.bold": {
-            "color": "#412F39",
+            "color": "#3E2C36",
             "font_weight": 700
           },
           "markup.italic": {
-            "color": "#412F39",
+            "color": "#3E2C36",
             "font_style": "italic"
           },
           "markup.link_text": {
@@ -144,25 +144,25 @@
           }
         },
         "terminal.background": "#F8F6F8",
-        "terminal.foreground": "#412F39",
-        "terminal.bright_foreground": "#412F39",
-        "terminal.dim_foreground": "#996682",
-        "terminal.ansi.black": "#6A7549",
-        "terminal.ansi.red": "#A63A50",
-        "terminal.ansi.green": "#397F4E",
-        "terminal.ansi.yellow": "#A37C33",
-        "terminal.ansi.blue": "#3C629A",
-        "terminal.ansi.magenta": "#81469B",
-        "terminal.ansi.cyan": "#41878B",
-        "terminal.ansi.white": "#6C7BB7",
-        "terminal.ansi.bright_black": "#785117",
-        "terminal.ansi.bright_red": "#C9405B",
-        "terminal.ansi.bright_green": "#41AA60",
-        "terminal.ansi.bright_yellow": "#CC9733",
-        "terminal.ansi.bright_blue": "#1CDF5B",
-        "terminal.ansi.bright_magenta": "#9F55BE",
-        "terminal.ansi.bright_cyan": "#47B1B8",
-        "terminal.ansi.bright_white": "#FE31F6"
+        "terminal.foreground": "#3E2C36",
+        "terminal.bright_foreground": "#3E2C36",
+        "terminal.dim_foreground": "#7E5A6E",
+        "terminal.ansi.black": "#353C42",
+        "terminal.ansi.red": "#B0344B",
+        "terminal.ansi.green": "#287243",
+        "terminal.ansi.yellow": "#8A6514",
+        "terminal.ansi.blue": "#30568F",
+        "terminal.ansi.magenta": "#783E94",
+        "terminal.ansi.cyan": "#257075",
+        "terminal.ansi.white": "#5A636B",
+        "terminal.ansi.bright_black": "#5C666E",
+        "terminal.ansi.bright_red": "#A6243C",
+        "terminal.ansi.bright_green": "#1B6636",
+        "terminal.ansi.bright_yellow": "#7A570A",
+        "terminal.ansi.bright_blue": "#214984",
+        "terminal.ansi.bright_magenta": "#6D2D8B",
+        "terminal.ansi.bright_cyan": "#186368",
+        "terminal.ansi.bright_white": "#454E56"
       }
     }
   ]

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- Forest Ash Theme — Sublime Text / TextMate (.tmTheme) -->
-<!-- Generated: 2026-07-19 -->
+<!-- Generated: 2026-12-16 -->
 <!-- Import: Preferences → Browse Packages → drop into Packages/User/ -->
 <plist version="1.0">
 <dict>
@@ -14,18 +14,18 @@
 			<key>settings</key>
 			<dict>
 				<key>background</key><string>#F8F6F8</string>
-				<key>foreground</key><string>#412F39</string>
-				<key>caret</key><string>#412F39</string>
-				<key>selection</key><string>#DDC5D160</string>
-				<key>selectionForeground</key><string>#412F39</string>
-				<key>lineHighlight</key><string>#F2EEF160</string>
-				<key>findHighlight</key><string>#412F3960</string>
-				<key>findHighlightForeground</key><string>#412F39</string>
-				<key>minimapBorder</key><string>#CAB0BE</string>
-				<key>guide</key><string>#CAB0BE40</string>
-				<key>activeGuide</key><string>#412F3980</string>
-				<key>stackGuide</key><string>#CAB0BE60</string>
-				<key>invisibles</key><string>#3F3139</string>
+				<key>foreground</key><string>#3E2C36</string>
+				<key>caret</key><string>#8E2D5B</string>
+				<key>selection</key><string>#E1CAD660</string>
+				<key>selectionForeground</key><string>#3E2C36</string>
+				<key>lineHighlight</key><string>#F1EDF060</string>
+				<key>findHighlight</key><string>#8E2D5B60</string>
+				<key>findHighlightForeground</key><string>#3E2C36</string>
+				<key>minimapBorder</key><string>#D6D0D4</string>
+				<key>guide</key><string>#D6D0D440</string>
+				<key>activeGuide</key><string>#8E2D5B80</string>
+				<key>stackGuide</key><string>#D6D0D460</string>
+				<key>invisibles</key><string>#7B6370</string>
 			</dict>
 		</dict>
 		<dict>
@@ -36,7 +36,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#996682</string>
+				<string>#7E5A6E</string>
 				<key>fontStyle</key>
 				<string>italic</string>
 			</dict>
@@ -101,7 +101,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#412F39</string>
+				<string>#3E2C36</string>
 				<key>fontStyle</key>
 				<string></string>
 			</dict>
@@ -244,7 +244,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#412F39</string>
+				<string>#3E2C36</string>
 				<key>fontStyle</key>
 				<string>bold</string>
 			</dict>
@@ -257,7 +257,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#412F39</string>
+				<string>#3E2C36</string>
 				<key>fontStyle</key>
 				<string>italic</string>
 			</dict>
@@ -322,7 +322,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#412F39</string>
+				<string>#8E2D5B</string>
 				<key>fontStyle</key>
 				<string></string>
 			</dict>
@@ -387,13 +387,13 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#412F39cc</string>
+				<string>#3E2C36cc</string>
 				<key>fontStyle</key>
 				<string></string>
 			</dict>
 		</dict>
 	</array>
 	<key>uuid</key>
-	<string>forest-ash-412f39-light</string>
+	<string>forest-ash-8e2d5b-light</string>
 </dict>
 </plist>

@@ -1,5 +1,5 @@
 // Forest Ash Theme — Windows Terminal Color Scheme
-// Generated: 2026-07-19
+// Generated: 2026-12-16
 // Usage:
 //   1. Open Windows Terminal Settings (Ctrl+,)
 //   2. Click "Open JSON file" at bottom left
@@ -14,25 +14,25 @@
     {
         "name": "Forest Ash Kitsune Ink Light",
         "background": "#F8F6F6",
-        "foreground": "#41382F",
-        "cursorColor": "#41382F",
-        "selectionBackground": "#E1CDC1",
-        "black": "#C12971",
-        "red": "#A6563A",
-        "green": "#607F39",
-        "yellow": "#A37D33",
-        "blue": "#3C719A",
-        "purple": "#87469B",
-        "cyan": "#418B89",
-        "white": "#5F8319",
-        "brightBlack": "#472777",
-        "brightRed": "#C96340",
-        "brightGreen": "#7CAA41",
-        "brightYellow": "#CC9833",
-        "brightBlue": "#418AC3",
-        "brightPurple": "#A655BE",
-        "brightCyan": "#47B8B5",
-        "brightWhite": "#1B15CA"
+        "foreground": "#3D342C",
+        "cursorColor": "#965024",
+        "selectionBackground": "#E2D2C8",
+        "black": "#353C42",
+        "red": "#B04632",
+        "green": "#4D7029",
+        "yellow": "#8A6414",
+        "blue": "#2E638A",
+        "purple": "#7B3C8E",
+        "cyan": "#237573",
+        "white": "#5A636B",
+        "brightBlack": "#5C666E",
+        "brightRed": "#A63722",
+        "brightGreen": "#40641C",
+        "brightYellow": "#7A560A",
+        "brightBlue": "#20567F",
+        "brightPurple": "#702C85",
+        "brightCyan": "#176866",
+        "brightWhite": "#454E56"
     }
   ]
 }

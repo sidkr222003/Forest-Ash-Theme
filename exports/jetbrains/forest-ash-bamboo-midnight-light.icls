@@ -1,56 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Forest Ash Theme — JetBrains Color Scheme
-  Generated: 2026-07-19
+  Generated: 2026-12-16
   Import: Settings → Editor → Color Scheme → ⚙ → Import Scheme (.icls)
   Supports: IntelliJ IDEA, Rider, CLion, PyCharm, WebStorm, GoLand, DataGrip, Android Studio
 -->
 <scheme name="Forest Ash Bamboo Midnight Light" version="142" parent_scheme="LIGHT">
   <metaInfo>
-    <property name="created">2026-07-19</property>
+    <property name="created">2026-12-16</property>
     <property name="ide">IntelliJ IDEA</property>
     <property name="ideVersion">2024.1</property>
     <property name="originalScheme">Forest Ash Bamboo Midnight Light</property>
   </metaInfo>
   <colors>
     <option name="BACKGROUND" value="f6f9f7" />
-    <option name="FOREGROUND" value="304033" />
-    <option name="CARET_COLOR" value="304033" />
+    <option name="FOREGROUND" value="2c3d2f" />
+    <option name="CARET_COLOR" value="236e45" />
     <option name="CARET_ROW_COLOR" value="f6f9f720" />
-    <option name="SELECTION_BACKGROUND" value="bfe3d3" />
-    <option name="SELECTION_FOREGROUND" value="304033" />
-    <option name="LINE_NUMBERS_COLOR" value="313f36" />
-    <option name="LINE_NUMBER_ON_CARET_ROW_COLOR" value="304033" />
-    <option name="GUTTER_BACKGROUND" value="edf3f0" />
-    <option name="INDENT_GUIDE" value="adcdbe" />
-    <option name="SELECTED_INDENT_GUIDE" value="30403380" />
-    <option name="WHITESPACES" value="313f3680" />
-    <option name="ADDED_LINES_COLOR" value="297a5260" />
-    <option name="MODIFIED_LINES_COLOR" value="30403360" />
-    <option name="DELETED_LINES_COLOR" value="32865760" />
+    <option name="SELECTION_BACKGROUND" value="c8dad0" />
+    <option name="SELECTION_FOREGROUND" value="2c3d2f" />
+    <option name="LINE_NUMBERS_COLOR" value="5b7260" />
+    <option name="LINE_NUMBER_ON_CARET_ROW_COLOR" value="2c3d2f" />
+    <option name="GUTTER_BACKGROUND" value="ecf2ef" />
+    <option name="INDENT_GUIDE" value="cfd7d2" />
+    <option name="SELECTED_INDENT_GUIDE" value="236e4580" />
+    <option name="WHITESPACES" value="5b726080" />
+    <option name="ADDED_LINES_COLOR" value="226b4760" />
+    <option name="MODIFIED_LINES_COLOR" value="236e4560" />
+    <option name="DELETED_LINES_COLOR" value="25704960" />
     <!-- Terminal ANSI -->
-      <option name="CONSOLE_BLACK" value="bc3fe9" />
-      <option name="CONSOLE_RED" value="a63a3a" />
-      <option name="CONSOLE_GREEN" value="397f51" />
-      <option name="CONSOLE_YELLOW" value="a38e33" />
-      <option name="CONSOLE_BLUE" value="3c6b9a" />
-      <option name="CONSOLE_MAGENTA" value="64469b" />
-      <option name="CONSOLE_CYAN" value="418b83" />
-      <option name="CONSOLE_WHITE" value="376e4b" />
-      <option name="CONSOLE_BRIGHT_BLACK" value="b81404" />
-      <option name="CONSOLE_BRIGHT_RED" value="c94040" />
-      <option name="CONSOLE_BRIGHT_GREEN" value="41aa66" />
-      <option name="CONSOLE_BRIGHT_YELLOW" value="ccb033" />
-      <option name="CONSOLE_BRIGHT_BLUE" value="4182c3" />
-      <option name="CONSOLE_BRIGHT_MAGENTA" value="7b55be" />
-      <option name="CONSOLE_BRIGHT_CYAN" value="47b8ac" />
-      <option name="CONSOLE_BRIGHT_WHITE" value="3946db" />
+      <option name="CONSOLE_BLACK" value="353c42" />
+      <option name="CONSOLE_RED" value="b3363a" />
+      <option name="CONSOLE_GREEN" value="267344" />
+      <option name="CONSOLE_YELLOW" value="886b14" />
+      <option name="CONSOLE_BLUE" value="2d608e" />
+      <option name="CONSOLE_MAGENTA" value="634094" />
+      <option name="CONSOLE_CYAN" value="23756e" />
+      <option name="CONSOLE_WHITE" value="5a636b" />
+      <option name="CONSOLE_BRIGHT_BLACK" value="5c666e" />
+      <option name="CONSOLE_BRIGHT_RED" value="aa262a" />
+      <option name="CONSOLE_BRIGHT_GREEN" value="196637" />
+      <option name="CONSOLE_BRIGHT_YELLOW" value="785d0a" />
+      <option name="CONSOLE_BRIGHT_BLUE" value="1f5383" />
+      <option name="CONSOLE_BRIGHT_MAGENTA" value="562f8c" />
+      <option name="CONSOLE_BRIGHT_CYAN" value="176861" />
+      <option name="CONSOLE_BRIGHT_WHITE" value="454e56" />
   </colors>
   <attributes>
     <attributes>
       <option name="TEXT">
         <value>
-          <option name="FOREGROUND" value="304033" />
+          <option name="FOREGROUND" value="2c3d2f" />
           <option name="BACKGROUND" value="f6f9f7" />
         </value>
       </option>
@@ -58,63 +58,63 @@
     <attributes>
       <option name="FOLDED_TEXT">
         <value>
-          <option name="FOREGROUND" value="669976" />
+          <option name="FOREGROUND" value="5a7a65" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="CARET_COLOR">
         <value>
-          <option name="FOREGROUND" value="304033" />
+          <option name="FOREGROUND" value="236e45" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="SELECTION">
         <value>
-          <option name="BACKGROUND" value="bfe3d3" />
+          <option name="BACKGROUND" value="c8dad0" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="LINE_NUMBERS_COLOR">
         <value>
-          <option name="FOREGROUND" value="313f36" />
+          <option name="FOREGROUND" value="5b7260" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="GUTTER_BACKGROUND">
         <value>
-          <option name="BACKGROUND" value="edf3f0" />
+          <option name="BACKGROUND" value="ecf2ef" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="TEARLINE_COLOR">
         <value>
-          <option name="FOREGROUND" value="adcdbe" />
+          <option name="FOREGROUND" value="cfd7d2" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="RIGHT_MARGIN_COLOR">
         <value>
-          <option name="FOREGROUND" value="adcdbe" />
+          <option name="FOREGROUND" value="cfd7d2" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="WHITESPACES">
         <value>
-          <option name="FOREGROUND" value="313f36" />
+          <option name="FOREGROUND" value="5b7260" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="DEFAULT_KEYWORD">
         <value>
-          <option name="FOREGROUND" value="288651" />
+          <option name="FOREGROUND" value="217244" />
           <option name="FONT_TYPE" value="1" />
         </value>
       </option>
@@ -122,28 +122,28 @@
     <attributes>
       <option name="DEFAULT_STRING">
         <value>
-          <option name="FOREGROUND" value="328657" />
+          <option name="FOREGROUND" value="257049" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="DEFAULT_NUMBER">
         <value>
-          <option name="FOREGROUND" value="297a52" />
+          <option name="FOREGROUND" value="226b47" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="DEFAULT_FUNCTION_CALL">
         <value>
-          <option name="FOREGROUND" value="296544" />
+          <option name="FOREGROUND" value="235c3e" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="DEFAULT_INSTANCE_METHOD">
         <value>
-          <option name="FOREGROUND" value="296544" />
+          <option name="FOREGROUND" value="235c3e" />
         </value>
       </option>
     </attributes>
@@ -178,28 +178,28 @@
     <attributes>
       <option name="DEFAULT_CLASS_NAME">
         <value>
-          <option name="FOREGROUND" value="2c6d4b" />
+          <option name="FOREGROUND" value="276344" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="DEFAULT_INTERFACE_NAME">
         <value>
-          <option name="FOREGROUND" value="2c6d4b" />
+          <option name="FOREGROUND" value="276344" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="DEFAULT_ANNOTATION_NAME">
         <value>
-          <option name="FOREGROUND" value="2c6d4b" />
+          <option name="FOREGROUND" value="276344" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="DEFAULT_COMMENT">
         <value>
-          <option name="FOREGROUND" value="669976" />
+          <option name="FOREGROUND" value="5a7a65" />
           <option name="FONT_TYPE" value="2" />
         </value>
       </option>
@@ -207,7 +207,7 @@
     <attributes>
       <option name="DEFAULT_LINE_COMMENT">
         <value>
-          <option name="FOREGROUND" value="669976" />
+          <option name="FOREGROUND" value="5a7a65" />
           <option name="FONT_TYPE" value="2" />
         </value>
       </option>
@@ -215,7 +215,7 @@
     <attributes>
       <option name="DEFAULT_BLOCK_COMMENT">
         <value>
-          <option name="FOREGROUND" value="669976" />
+          <option name="FOREGROUND" value="5a7a65" />
           <option name="FONT_TYPE" value="2" />
         </value>
       </option>
@@ -223,7 +223,7 @@
     <attributes>
       <option name="DEFAULT_DOC_COMMENT">
         <value>
-          <option name="FOREGROUND" value="669976" />
+          <option name="FOREGROUND" value="5a7a65" />
           <option name="FONT_TYPE" value="2" />
         </value>
       </option>
@@ -231,28 +231,28 @@
     <attributes>
       <option name="DEFAULT_DOC_MARKUP">
         <value>
-          <option name="FOREGROUND" value="304033" />
+          <option name="FOREGROUND" value="236e45" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="DEFAULT_TEMPLATE_LANGUAGE_COLOR">
         <value>
-          <option name="FOREGROUND" value="304033" />
+          <option name="FOREGROUND" value="236e45" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="DEFAULT_METADATA">
         <value>
-          <option name="FOREGROUND" value="2c6d4b" />
+          <option name="FOREGROUND" value="276344" />
         </value>
       </option>
     </attributes>
     <attributes>
       <option name="DEFAULT_PREDEFINED_SYMBOL">
         <value>
-          <option name="FOREGROUND" value="288651" />
+          <option name="FOREGROUND" value="217244" />
         </value>
       </option>
     </attributes>

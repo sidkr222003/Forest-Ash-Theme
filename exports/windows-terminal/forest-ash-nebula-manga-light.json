@@ -1,5 +1,5 @@
 // Forest Ash Theme — Windows Terminal Color Scheme
-// Generated: 2026-07-19
+// Generated: 2026-12-16
 // Usage:
 //   1. Open Windows Terminal Settings (Ctrl+,)
 //   2. Click "Open JSON file" at bottom left
@@ -14,25 +14,25 @@
     {
         "name": "Forest Ash Nebula Manga Light",
         "background": "#F6F6F9",
-        "foreground": "#252B4B",
-        "cursorColor": "#252B4B",
-        "selectionBackground": "#BFC4E4",
-        "black": "#B40D4E",
-        "red": "#A63A66",
-        "green": "#1F4D04",
-        "yellow": "#A38D33",
-        "blue": "#3C5B9A",
-        "purple": "#68469B",
-        "cyan": "#41788B",
-        "white": "#133C22",
-        "brightBlack": "#BD514C",
-        "brightRed": "#C94078",
-        "brightGreen": "#D34872",
-        "brightYellow": "#CCAE33",
-        "brightBlue": "#416BC3",
-        "brightPurple": "#8055BE",
-        "brightCyan": "#479CB8",
-        "brightWhite": "#BB067F"
+        "foreground": "#242A48",
+        "cursorColor": "#3B4699",
+        "selectionBackground": "#CDCFE4",
+        "black": "#353C42",
+        "red": "#AE345F",
+        "green": "#287250",
+        "yellow": "#886914",
+        "blue": "#30528F",
+        "purple": "#654096",
+        "cyan": "#276A7E",
+        "white": "#5A636B",
+        "brightBlack": "#5C666E",
+        "brightRed": "#A42451",
+        "brightGreen": "#1B6643",
+        "brightYellow": "#785B0A",
+        "brightBlue": "#214584",
+        "brightPurple": "#582F8E",
+        "brightCyan": "#1A5D72",
+        "brightWhite": "#454E56"
     }
   ]
 }

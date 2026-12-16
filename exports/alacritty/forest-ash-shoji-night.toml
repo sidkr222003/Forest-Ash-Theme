@@ -1,5 +1,5 @@
 # Forest Ash Theme — Alacritty Configuration
-# Generated: 2026-07-19
+# Generated: 2026-12-16
 # Usage: paste into your alacritty.toml, or import with:
 #   [general]
 #   import = ["~/.config/alacritty/themes/forest-ash.toml"]
@@ -16,11 +16,11 @@ cursor = "#8BC6D9"
 
 [colors.selection]
 text       = "#D8E0E4"
-background = "#2D4D59"
+background = "#354B54"
 
 [colors.normal]
-black   = "#182026"
-red     = "#CA8484"
+black   = "#242A2E"
+red     = "#D18888"
 green   = "#8AC0A9"
 yellow  = "#C2B47E"
 blue    = "#7BA9CD"
@@ -29,14 +29,14 @@ cyan    = "#7EC4CF"
 white   = "#D8E0E4"
 
 [colors.bright]
-black   = "#4F565A"
-red     = "#D69F9F"
-green   = "#A4CEBC"
-yellow  = "#CFC59A"
-blue    = "#98BCD8"
-magenta = "#BAACDC"
-cyan    = "#9AD1DA"
-white   = "#DBE2E6"
+black   = "#646B6F"
+red     = "#E1A6A6"
+green   = "#A4D4C0"
+yellow  = "#D5C999"
+blue    = "#98BFDE"
+magenta = "#C0B2E3"
+cyan    = "#9CD6DF"
+white   = "#EAEEF0"
 
 # Semantic colors (not standard Alacritty, for reference)
 # accent   = "#8BC6D9"

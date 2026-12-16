@@ -75,102 +75,131 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .pill{font-size:10px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .dirty{width:8px;height:8px;border-radius:50%;background:var(--warn);flex:none}
 .actions{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:5px;border:1px solid var(--vscode-button-border,transparent);background:var(--vscode-button-secondaryBackground,rgba(128,128,128,.18));color:var(--vscode-button-secondaryForeground,inherit)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid var(--vscode-button-border,transparent);background:var(--vscode-button-secondaryBackground,rgba(128,128,128,.18));color:var(--vscode-button-secondaryForeground,inherit);font-weight:500;transition:background .15s,transform .15s,filter .15s}
 .btn:hover{background:var(--vscode-button-secondaryHoverBackground,rgba(128,128,128,.28))}
+.btn:active{transform:scale(.97)}
 .btn.primary{background:var(--accent);color:var(--accent-fg)}
 .btn.primary:hover{background:var(--vscode-button-hoverBackground,var(--accent));filter:brightness(1.1)}
 .btn.ghost{background:transparent;border-color:var(--line)}
-.btn.sm{padding:3px 8px;font-size:11px}
+.btn.sm{padding:4px 11px;font-size:11px}
 .btn[disabled]{opacity:.4;cursor:default}
-.mini{border:0;background:transparent;border-radius:4px;padding:2px 6px;color:var(--muted)}
+.mini{border:0;background:transparent;border-radius:999px;padding:2px 6px;color:var(--muted)}
 .mini:hover{background:var(--vscode-toolbar-hoverBackground,rgba(128,128,128,.2));color:inherit}
 
-.main{display:grid;grid-template-columns:262px minmax(0,1fr) 360px;min-height:0}
+.main{display:grid;grid-template-columns:244px minmax(0,1fr) 338px;min-height:0}
 .col{min-width:0;min-height:0;display:flex;flex-direction:column}
 .col+.col{border-left:1px solid var(--line)}
-.col-head{padding:12px 14px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.col-head h2{margin:0;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.col-head{padding:14px 14px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.col-head h2{margin:0;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
 .scroll{overflow:auto;min-height:0;flex:1}
 
-.field{width:100%;padding:6px 9px;border-radius:5px;border:1px solid var(--vscode-input-border,var(--line));background:var(--vscode-input-background,transparent)}
+.field{width:100%;padding:7px 12px;border-radius:999px;border:1px solid var(--vscode-input-border,var(--line));background:var(--vscode-input-background,transparent)}
+select.field{border-radius:10px;padding:6px 10px}
 .field::placeholder{color:var(--vscode-input-placeholderForeground,var(--muted))}
-.tabs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--line)}
-.tab{border:0;background:transparent;padding:7px 9px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
-.tab:hover{color:var(--vscode-foreground)}
-.tab[aria-selected=true]{color:var(--vscode-foreground);border-bottom-color:var(--sage)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.seg button{border:0;background:transparent;padding:4px 10px;color:var(--muted)}
-.seg button+button{border-left:1px solid var(--line)}
+.tabs{display:flex;gap:4px;padding:6px 10px;border-bottom:1px solid var(--line)}
+.tab{border:0;background:transparent;padding:5px 11px;border-radius:999px;color:var(--muted);font-weight:600;transition:background .15s,color .15s}
+.tab:hover{color:var(--vscode-foreground);background:var(--raise)}
+.tab[aria-selected=true]{color:var(--vscode-foreground);background:color-mix(in srgb,var(--sage) 18%,transparent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;padding:2px;gap:2px;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:4px 11px;border-radius:999px;color:var(--muted);font-weight:500}
 .seg button[aria-pressed=true]{background:var(--raise);color:var(--vscode-foreground)}
 
 /* library */
 .lib-tools{padding:0 12px 10px;display:grid;gap:8px}
 .lib-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.lib-list{padding:4px 8px 14px;display:grid;gap:3px;align-content:start}
-.theme{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:4px;border-radius:7px;border:1px solid transparent}
+.lib-list{padding:6px 10px 16px;display:grid;gap:5px;align-content:start}
+.theme{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:4px;border-radius:14px;border:1px solid transparent;transition:background .15s,border-color .15s}
 .theme:hover{background:var(--vscode-list-hoverBackground,rgba(128,128,128,.1))}
 .theme[aria-current=true]{background:var(--vscode-list-activeSelectionBackground,rgba(128,128,128,.18));border-color:var(--sage)}
-.theme-main{display:grid;gap:5px;text-align:left;border:0;background:transparent;padding:8px 8px 8px 10px;min-width:0;color:inherit}
-.theme-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.theme-main{display:grid;gap:6px;text-align:left;border:0;background:transparent;padding:9px 8px 9px 12px;min-width:0;color:inherit}
+.theme-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .theme-sub{color:var(--muted);font-size:11px}
-.chips{display:flex;height:6px;border-radius:3px;overflow:hidden;width:100%}
+.chips{display:flex;height:7px;border-radius:999px;overflow:hidden;width:100%;gap:1px}
 .chips i{flex:1}
-.star{grid-column:3;border:0;background:transparent;font-size:14px;line-height:1;padding:6px 8px;color:var(--muted);border-radius:5px}
+.star{grid-column:3;border:0;background:transparent;font-size:14px;line-height:1;padding:6px 8px;color:var(--muted);border-radius:999px}
 .star[aria-pressed=true]{color:#e3b341}
 .empty{padding:22px 14px;text-align:center;color:var(--muted)}
 
-/* stage */
-.stage-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 10px;flex-wrap:wrap}
-.stage-head h1{margin:0;font-size:17px;font-weight:600}
+/* stage — VS Code 2026 December Shell Preview */
+.stage-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 10px;flex-wrap:wrap}
+.stage-head h1{margin:0;font-size:17px;font-weight:700;letter-spacing:-.015em}
 .stage-head p{margin:2px 0 0;color:var(--muted)}
 .stage-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.stage-body{padding:0 16px 18px}
-.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.stage-body{padding:0 18px 20px}
+.frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 18px 42px rgba(0,0,0,.28)}
 #preview{background:var(--p-bg);color:var(--p-fg);font:var(--p-size,13px)/1.65 var(--mono);transition:filter .2s}
-.wb{display:grid;grid-template-rows:auto minmax(260px,1fr) auto auto;min-height:480px}
+.wb{display:grid;grid-template-rows:auto minmax(270px,1fr) auto auto;min-height:500px}
 .wb.code-only{grid-template-rows:minmax(420px,1fr);min-height:420px}
-.wb-title{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--p-title-bg);color:var(--p-title-fg);font:11px var(--vscode-font-family,system-ui)}
-.wb-title .dots{display:flex;gap:5px}.wb-title .dots i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.35}
-.wb-title span.t{margin:0 auto}
-.wb-main{display:grid;grid-template-columns:44px 190px minmax(0,1fr);min-height:0}
+.wb-title{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:7px 12px;background:var(--p-title-bg);color:var(--p-title-fg);border-bottom:1px solid var(--p-title-border);font:11px var(--vscode-font-family,system-ui)}
+.wb-title .t-left{display:flex;align-items:center;gap:8px}
+.wb-title .dots{display:flex;gap:5px}.wb-title .dots i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.32}
+.wb-title .nav-arr{opacity:.55;letter-spacing:4px;font-size:11px}
+.wb-cmd{max-width:340px;width:100%;margin:0 auto;padding:3px 12px;border-radius:999px;background:var(--p-cmd-bg);color:var(--p-cmd-fg);border:1px solid var(--p-cmd-border);display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-layout-btns{display:flex;gap:5px;align-items:center}
+.wb-layout-btns i{width:14px;height:12px;border-radius:3px;border:1px solid currentColor;opacity:.48;display:inline-block;position:relative}
+.wb-layout-btns i.on{opacity:.95;border-color:var(--p-accent);background:color-mix(in srgb,var(--p-accent) 22%,transparent)}
+.wb-main{display:grid;grid-template-columns:40px 156px minmax(0,1fr);min-height:0}
+.wb.with-chat .wb-main{grid-template-columns:38px 136px minmax(0,1fr) 182px}
+.wb.with-chat .code{font-size:11.5px;line-height:1.6}
+.wb.with-chat .ln{grid-template-columns:34px 1fr}
+.wb.with-chat .ln>b{padding-right:10px}
 .wb.code-only .wb-main{grid-template-columns:minmax(0,1fr)}
-.wb-act{background:var(--p-act-bg);color:var(--p-act-fg);display:grid;align-content:start;justify-items:center;gap:14px;padding-top:12px;border-right:1px solid var(--p-border)}
-.wb-act i{width:18px;height:18px;border:2px solid currentColor;border-radius:5px;opacity:.55}
-.wb-act i:first-child{opacity:1;border-color:var(--p-fg)}
-.wb-side{background:var(--p-side-bg);color:var(--p-side-fg);border-right:1px solid var(--p-border);font:12px var(--vscode-font-family,system-ui);min-width:0}
-.wb-side h4{margin:0;padding:9px 14px;font-size:11px;font-weight:600;background:var(--p-side-hd);color:var(--p-side-fg)}
-.wb-side ul{list-style:none;margin:0;padding:6px 0}
-.wb-side li{padding:2px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wb-side li.sel{background:var(--p-list-sel);color:var(--p-list-sel-fg)}
+.wb-act{background:var(--p-act-bg);color:var(--p-act-fg);display:grid;align-content:start;justify-items:center;gap:8px;padding:10px 0;border-right:1px solid var(--p-side-border)}
+.wb-act-ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;opacity:.55;position:relative}
+.wb-act-ic.on{opacity:1;background:color-mix(in srgb,var(--p-accent) 16%,transparent);color:var(--p-act-fg)}
+.wb-act-ic.on::before{content:"";position:absolute;left:-7px;top:6px;bottom:6px;width:2px;border-radius:2px;background:var(--p-act-border)}
+.wb-act-badge{position:absolute;right:2px;bottom:2px;font:700 8px var(--vscode-font-family,system-ui);padding:0 4px;border-radius:99px;background:var(--p-badge-bg);color:var(--p-badge-fg)}
+.wb-side{background:var(--p-side-bg);color:var(--p-side-fg);border-right:1px solid var(--p-side-border);font:12px var(--vscode-font-family,system-ui);min-width:0}
+.wb-side h4{margin:0;padding:8px 12px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--p-side-hd);color:var(--p-side-fg);border-bottom:1px solid var(--p-side-border)}
+.wb-side ul{list-style:none;margin:0;padding:6px 6px}
+.wb-side li{padding:3px 8px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:1px}
+.wb-side li.sel{background:var(--p-list-sel);color:var(--p-list-sel-fg);font-weight:500}
 .wb-side li.git{color:var(--p-git)}
-.wb-side li .badge{float:right;font-size:10px;padding:0 6px;border-radius:9px;background:var(--p-badge-bg);color:var(--p-badge-fg)}
-.wb-side li.in{padding-left:28px}
-.wb-ed{min-width:0;display:grid;grid-template-rows:auto 1fr}
-.wb-tabs{display:flex;background:var(--p-tabs-bg);font:12px var(--vscode-font-family,system-ui);overflow:hidden}
-.wb-tabs span{padding:7px 16px;color:var(--p-tab-i-fg);background:var(--p-tab-i-bg);border-right:1px solid var(--p-border);white-space:nowrap}
-.wb-tabs span.on{color:var(--p-tab-a-fg);background:var(--p-tab-a-bg);box-shadow:inset 0 1px 0 var(--p-accent)}
+.wb-side li .badge{float:right;font-size:9.5px;font-weight:700;padding:0 5px;border-radius:99px;background:var(--p-badge-bg);color:var(--p-badge-fg)}
+.wb-side li.in{padding-left:20px;border-left:1px solid var(--p-tree-guide);margin-left:10px;border-radius:0 6px 6px 0}
+.wb-ed{min-width:0;display:grid;grid-template-rows:auto auto 1fr;overflow:hidden}
+.wb-tabs{display:flex;background:var(--p-tabs-bg);border-bottom:1px solid var(--p-border);font:11.5px var(--vscode-font-family,system-ui);overflow:hidden;min-width:0}
+.wb-tabs span{padding:7px 12px;color:var(--p-tab-i-fg);background:var(--p-tab-i-bg);white-space:nowrap;position:relative;flex-shrink:0}
+.wb-tabs span.on{color:var(--p-tab-a-fg);background:var(--p-tab-a-bg);font-weight:500;box-shadow:inset 0 2px 0 var(--p-tab-top)}
+.wb-crumb{display:flex;align-items:center;gap:5px;padding:4px 12px;background:var(--p-crumb-bg);color:var(--p-crumb-fg);font:11px var(--vscode-font-family,system-ui);border-bottom:1px solid color-mix(in srgb,var(--p-border) 55%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.wb-crumb b{color:var(--p-fg);font-weight:500}
+.wb-chat{background:var(--p-side-bg);color:var(--p-side-fg);border-left:1px solid var(--p-side-border);font:11px/1.45 var(--vscode-font-family,system-ui);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.wb-chat-hd{padding:8px 12px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--p-side-border);display:flex;align-items:center;gap:6px}
+.wb-chat-hd i{width:6px;height:6px;border-radius:50%;background:var(--p-accent)}
+.wb-chat-body{padding:10px;display:flex;flex-direction:column;gap:8px;flex:1;overflow:hidden}
+.wb-bubble{padding:8px 10px;border-radius:10px;background:var(--p-chat-bubble);border:1px solid var(--p-side-border);color:var(--p-fg)}
+.wb-slash{display:inline-block;padding:0 5px;border-radius:5px;background:var(--p-chat-slash-bg);color:var(--p-chat-slash-fg);font-family:var(--mono);font-size:10px;font-weight:600;margin-right:4px}
+.wb-agent{padding:6px 2px;color:var(--p-side-fg);display:flex;flex-direction:column;gap:5px}
+.wb-edit-chip{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 8px;border-radius:7px;background:var(--p-bg);border:1px solid var(--p-side-border);font-family:var(--mono);font-size:10px}
+.wb-edit-chip .fn{color:var(--p-chat-file);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-edit-chip .add{color:var(--p-chat-add)}.wb-edit-chip .rem{color:var(--p-chat-rem)}
+.wb-chat-in{margin:0 10px 10px;padding:6px 10px;border-radius:9px;background:var(--p-inline-bg);border:1px solid var(--p-inline-border);color:var(--p-lnum);font-size:10.5px}
 .code{padding:10px 0;overflow:auto;white-space:pre;tab-size:2}
-.ln{display:grid;grid-template-columns:48px 1fr}
-.ln>b{font-weight:400;text-align:right;padding-right:16px;color:var(--p-lnum);user-select:none}
+.ln{display:grid;grid-template-columns:46px 1fr}
+.ln>b{font-weight:400;text-align:right;padding-right:14px;color:var(--p-lnum);user-select:none}
 .ln.act{background:var(--p-line-hl)}.ln.act>b{color:var(--p-lnum-a)}
-.ln.pick>span>em{font-style:normal;background:var(--p-sel)}
+.ln.pick>span>em{font-style:normal;background:var(--p-sel);border-radius:2px}
 .cur{display:inline-block;width:2px;height:1.2em;vertical-align:text-bottom;background:var(--p-cursor)}
+.bmatch{background:var(--p-bmatch-bg);color:var(--p-bmatch-fg);border-radius:2px;padding:0 1px}
 .t-kw{color:var(--s-keyword)}.t-str{color:var(--s-string)}.t-fn{color:var(--s-function)}.t-com{color:var(--s-comment);font-style:italic}
 .t-num{color:var(--s-number)}.t-typ{color:var(--s-type)}.t-var{color:var(--s-variable)}.t-err{color:var(--p-err);text-decoration:underline wavy}
 .wb-panel{border-top:1px solid var(--p-border);background:var(--p-panel-bg);font:12px var(--mono);min-height:0}
-.wb-panel .ph{display:flex;gap:16px;padding:6px 14px;font:11px var(--vscode-font-family,system-ui);color:var(--p-side-fg);border-bottom:1px solid var(--p-border)}
-.wb-panel .ph .on{color:var(--p-fg);box-shadow:0 2px 0 var(--p-accent)}
-.term{background:var(--p-term-bg);color:var(--p-term-fg);padding:8px 14px;white-space:pre-wrap;min-height:74px}
+.wb-panel .ph{display:flex;align-items:center;gap:16px;padding:6px 14px;font:11px var(--vscode-font-family,system-ui);color:var(--p-side-fg);border-bottom:1px solid var(--p-border)}
+.wb-panel .ph .on{color:var(--p-fg);font-weight:600;box-shadow:0 2px 0 var(--p-accent)}
+.wb-panel .ph .pbadge{font-size:9.5px;padding:0 5px;border-radius:99px;background:var(--p-badge-bg);color:var(--p-badge-fg);margin-left:4px}
+.term{background:var(--p-term-bg);color:var(--p-term-fg);padding:8px 14px;white-space:pre-wrap;min-height:70px;font-size:11.5px;line-height:1.6}
+.term .dot-ok{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--p-git);margin-right:6px;vertical-align:middle}
 .term .ok{color:var(--p-git)}.term .wr{color:var(--p-warn)}.term .er{color:var(--p-err)}.term .in{color:var(--p-info)}
-.wb-status{display:flex;gap:16px;padding:3px 12px;background:var(--p-st-bg);color:var(--p-st-fg);font:11px var(--vscode-font-family,system-ui)}
+.wb-status{display:flex;align-items:center;gap:14px;padding:0 12px 0 0;height:22px;background:var(--p-st-bg);color:var(--p-st-fg);border-top:1px solid var(--p-st-border);font:11px var(--vscode-font-family,system-ui)}
+.wb-status .remote{display:inline-flex;align-items:center;padding:0 10px;height:100%;background:var(--p-remote-bg);color:var(--p-remote-fg);font-weight:600}
 .wb-status .sp{margin-left:auto}
-.wb.code-only .wb-title,.wb.code-only .wb-act,.wb.code-only .wb-side,.wb.code-only .wb-panel,.wb.code-only .wb-status{display:none}
+.wb.code-only .wb-title,.wb.code-only .wb-act,.wb.code-only .wb-side,.wb.code-only .wb-chat,.wb.code-only .wb-crumb,.wb.code-only .wb-panel,.wb.code-only .wb-status{display:none}
 .stage-note{margin-top:10px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
 
 /* inspector */
 .insp-body{padding:10px 12px 18px;display:grid;gap:12px;align-content:start}
-.group{border:1px solid var(--line);border-radius:8px;background:var(--surface)}
-.group>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:8px 11px;font-weight:600}
+.group{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.group>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:10px 13px;font-weight:600}
 .group>summary::-webkit-details-marker{display:none}
 .group>summary::before{content:"›";margin-right:8px;color:var(--muted);transition:transform .15s;display:inline-block}
 .group[open]>summary::before{transform:rotate(90deg)}
@@ -260,7 +289,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
   .stage-head{padding:10px 12px 8px}.stage-head h1{font-size:15px}
   .stage-tools{width:100%}.stage-tools .seg{flex:1}.stage-tools .seg button{flex:1}
   .stage-body{padding:0 10px 14px}.stage-note{display:none}
-  .wb{min-height:300px}.wb-main{grid-template-columns:36px minmax(0,1fr)}.wb-side{display:none}.wb.code-only{min-height:240px}
+  .wb{min-height:300px}.wb-main,.wb.with-chat .wb-main{grid-template-columns:36px minmax(0,1fr)}.wb-side,.wb-chat{display:none}.wb.code-only{min-height:240px}
   .ln{grid-template-columns:34px 1fr}.ln>b{padding-right:10px}
   .tabs{padding:0 6px}.tab{padding:7px 8px}
   .insp-body{padding:8px 10px 14px}
@@ -346,19 +375,33 @@ function clientMain(data) {
     'editor.selectionBackground': '#264f78', 'editorLineNumber.foreground': '#858585',
     'editorLineNumber.activeForeground': '@editor.foreground', 'editorCursor.foreground': '@editor.foreground',
     'editor.lineHighlightBackground': '#80808018', 'editorIndentGuide.background': '#80808030',
+    'editorBracketMatch.background': '#80808030', 'editorBracketMatch.foreground': '@textLink.foreground',
     'sideBar.background': '@editor.background', 'sideBar.foreground': '@editor.foreground',
-    'sideBarSectionHeader.background': '@sideBar.background',
+    'sideBar.border': '@panel.border', 'sideBarSectionHeader.background': '@sideBar.background',
     'activityBar.background': '@sideBar.background', 'activityBar.foreground': '@editor.foreground',
+    'activityBar.activeBorder': '@textLink.foreground',
     'titleBar.activeBackground': '@sideBar.background', 'titleBar.activeForeground': '@editor.foreground',
+    'titleBar.border': '@panel.border',
+    'commandCenter.background': '@editor.background', 'commandCenter.foreground': '@sideBar.foreground',
+    'commandCenter.border': '@panel.border',
     'tab.activeBackground': '@editor.background', 'tab.activeForeground': '@editor.foreground',
+    'tab.activeBorderTop': '@textLink.foreground',
     'tab.inactiveBackground': '@sideBar.background', 'tab.inactiveForeground': '@editorLineNumber.foreground',
     'editorGroupHeader.tabsBackground': '@sideBar.background',
+    'breadcrumb.background': '@editor.background', 'breadcrumb.foreground': '@editorLineNumber.foreground',
     'statusBar.background': '@sideBar.background', 'statusBar.foreground': '@editor.foreground',
-    'panel.background': '@editor.background', 'panel.border': '#80808040',
-    'terminal.background': '@panel.background', 'terminal.foreground': '@editor.foreground',
-    'focusBorder': '@textLink.foreground', 'button.background': '@textLink.foreground', 'button.foreground': '@editor.background',
+    'statusBar.border': '@panel.border', 'statusBarItem.remoteBackground': '@button.background', 'statusBarItem.remoteForeground': '@button.foreground',
+    'panel.background': '@sideBar.background', 'panel.border': '#80808040',
+    'terminal.background': '@editor.background', 'terminal.foreground': '@editor.foreground', 'terminal.border': '@panel.border',
+    'tree.indentGuidesStroke': '#80808040',
+    'chat.requestBubbleBackground': '#80808022', 'chat.slashCommandBackground': '#80808028',
+    'chat.slashCommandForeground': '@textLink.foreground', 'chat.editedFileForeground': '@textLink.foreground',
+    'chat.linesAddedForeground': '@gitDecoration.untrackedResourceForeground', 'chat.linesRemovedForeground': '@editorError.foreground',
+    'inlineChat.background': '@sideBar.background', 'inlineChat.border': '@panel.border',
+    'inlineChatInput.background': '@editor.background', 'inlineChatInput.border': '@panel.border',
+    'focusBorder': '@textLink.foreground', 'button.background': '@textLink.foreground', 'button.foreground': '#ffffff',
     'list.activeSelectionBackground': '@editor.selectionBackground', 'list.activeSelectionForeground': '@editor.foreground',
-    'list.hoverBackground': '#80808020', 'badge.background': '@textLink.foreground', 'badge.foreground': '@editor.background',
+    'list.hoverBackground': '#80808020', 'badge.background': '@button.background', 'badge.foreground': '@button.foreground',
     'editorError.foreground': '#f14c4c', 'editorWarning.foreground': '#cca700', 'editorInfo.foreground': '#3794ff',
     'gitDecoration.modifiedResourceForeground': '#6fae88', 'gitDecoration.untrackedResourceForeground': '#73c991',
   };
@@ -367,13 +410,25 @@ function clientMain(data) {
     number: '#d19a66', type: '#e5c07b', variable: '#e06c75',
   };
 
-  /* ── editable groups ── */
+  /* ── editable groups (includes VS Code 2026 December shell tokens) ── */
   const GROUPS = [
     ['Editor', [
       ['editor.background', 'Background'], ['editor.foreground', 'Text'], ['editor.selectionBackground', 'Selection'],
       ['editor.lineHighlightBackground', 'Current line'], ['editorCursor.foreground', 'Cursor'],
       ['editorLineNumber.foreground', 'Line numbers'], ['editorLineNumber.activeForeground', 'Active line number'],
-      ['editorIndentGuide.background', 'Indent guides'],
+      ['editorIndentGuide.background', 'Indent guides'], ['editorBracketMatch.background', 'Bracket match bg'],
+      ['editorBracketMatch.foreground', 'Bracket match text'],
+    ]],
+    ['Command Center & Title Bar (2026)', [
+      ['commandCenter.background', 'Command Center pill'], ['commandCenter.foreground', 'Command Center text'],
+      ['commandCenter.border', 'Command Center border'], ['titleBar.activeBackground', 'Title bar'],
+      ['titleBar.activeForeground', 'Title bar text'], ['titleBar.border', 'Title bar border'],
+    ]],
+    ['Chat & AI Agents (2026)', [
+      ['chat.requestBubbleBackground', 'Request bubble'], ['chat.slashCommandBackground', 'Slash command pill'],
+      ['chat.slashCommandForeground', 'Slash command text'], ['chat.editedFileForeground', 'Edited file link'],
+      ['chat.linesAddedForeground', 'Added lines'], ['chat.linesRemovedForeground', 'Removed lines'],
+      ['inlineChat.background', 'Inline chat'], ['inlineChat.border', 'Inline chat border'],
     ]],
     ['Accent and actions', [
       ['textLink.foreground', 'Accent / links'], ['focusBorder', 'Focus ring'], ['button.background', 'Button'],
@@ -382,17 +437,19 @@ function clientMain(data) {
       ['list.hoverBackground', 'List hover'],
     ]],
     ['Side bar and activity bar', [
-      ['sideBar.background', 'Side bar'], ['sideBar.foreground', 'Side bar text'], ['sideBarSectionHeader.background', 'Section header'],
-      ['activityBar.background', 'Activity bar'], ['activityBar.foreground', 'Activity bar icons'],
+      ['sideBar.background', 'Side bar'], ['sideBar.foreground', 'Side bar text'], ['sideBar.border', 'Side bar border'],
+      ['sideBarSectionHeader.background', 'Section header'], ['activityBar.background', 'Activity bar'],
+      ['activityBar.foreground', 'Activity bar icons'], ['activityBar.activeBorder', 'Active rail indicator'],
     ]],
-    ['Tabs and title bar', [
+    ['Tabs and breadcrumbs', [
       ['editorGroupHeader.tabsBackground', 'Tab strip'], ['tab.activeBackground', 'Active tab'], ['tab.activeForeground', 'Active tab text'],
-      ['tab.inactiveBackground', 'Inactive tab'], ['tab.inactiveForeground', 'Inactive tab text'],
-      ['titleBar.activeBackground', 'Title bar'], ['titleBar.activeForeground', 'Title bar text'],
+      ['tab.activeBorderTop', 'Active tab top bar'], ['tab.inactiveBackground', 'Inactive tab'], ['tab.inactiveForeground', 'Inactive tab text'],
+      ['breadcrumb.background', 'Breadcrumbs'], ['breadcrumb.foreground', 'Breadcrumb text'],
     ]],
     ['Panel, terminal and status bar', [
       ['panel.background', 'Panel'], ['panel.border', 'Panel border'], ['terminal.background', 'Terminal'],
       ['terminal.foreground', 'Terminal text'], ['statusBar.background', 'Status bar'], ['statusBar.foreground', 'Status bar text'],
+      ['statusBar.border', 'Status bar border'], ['statusBarItem.remoteBackground', 'Remote badge'],
     ]],
     ['Diagnostics and Git', [
       ['editorError.foreground', 'Error'], ['editorWarning.foreground', 'Warning'], ['editorInfo.foreground', 'Info'],
@@ -407,7 +464,7 @@ function clientMain(data) {
     themes: data.themes, favorites: new Set(data.favorites), recent: data.recent,
     current: null, colors: {}, syntax: {}, tokenColors: [], semanticTokenColors: {}, semanticHighlighting: true,
     dirty: false, history: [], future: [], lastKey: '', lastAt: 0,
-    pane: 'themes', libTab: 'all', insp: 'colors', view: 'workbench', sample: 'javascript',
+    pane: 'themes', libTab: 'all', insp: 'colors', view: 'workbench-chat', sample: 'javascript',
     sim: 'none', glare: 0, size: 13, filter: '', tokFilter: '', closed: new Set(),
   };
 
@@ -521,17 +578,32 @@ function clientMain(data) {
   }
   function renderPreview() {
     const c = col, el = $('#preview');
+    const borderFallback = mix(c('editor.background'), c('editor.foreground'), 0.14);
     const vars = {
       '--p-bg': c('editor.background'), '--p-fg': c('editor.foreground'), '--p-sel': c('editor.selectionBackground'),
       '--p-line-hl': c('editor.lineHighlightBackground'), '--p-cursor': c('editorCursor.foreground'),
       '--p-lnum': c('editorLineNumber.foreground'), '--p-lnum-a': c('editorLineNumber.activeForeground'),
-      '--p-act-bg': c('activityBar.background'), '--p-act-fg': c('activityBar.foreground'),
+      '--p-bmatch-bg': c('editorBracketMatch.background'), '--p-bmatch-fg': c('editorBracketMatch.foreground'),
+      '--p-act-bg': c('activityBar.background'), '--p-act-fg': c('activityBar.foreground'), '--p-act-border': c('activityBar.activeBorder'),
       '--p-side-bg': c('sideBar.background'), '--p-side-fg': c('sideBar.foreground'), '--p-side-hd': c('sideBarSectionHeader.background'),
+      '--p-side-border': norm(S.colors['sideBar.border']) || norm(S.colors['panel.border']) || borderFallback,
+      '--p-tree-guide': c('tree.indentGuidesStroke'),
       '--p-tabs-bg': c('editorGroupHeader.tabsBackground'), '--p-tab-a-bg': c('tab.activeBackground'), '--p-tab-a-fg': c('tab.activeForeground'),
+      '--p-tab-top': norm(S.colors['tab.activeBorderTop']) && norm(S.colors['tab.activeBorderTop']) !== '#00000000' ? norm(S.colors['tab.activeBorderTop']) : c('textLink.foreground'),
       '--p-tab-i-bg': c('tab.inactiveBackground'), '--p-tab-i-fg': c('tab.inactiveForeground'),
+      '--p-crumb-bg': c('breadcrumb.background'), '--p-crumb-fg': c('breadcrumb.foreground'),
       '--p-st-bg': c('statusBar.background'), '--p-st-fg': c('statusBar.foreground'),
+      '--p-st-border': norm(S.colors['statusBar.border']) || borderFallback,
+      '--p-remote-bg': c('statusBarItem.remoteBackground'), '--p-remote-fg': c('statusBarItem.remoteForeground'),
       '--p-title-bg': c('titleBar.activeBackground'), '--p-title-fg': c('titleBar.activeForeground'),
-      '--p-panel-bg': c('panel.background'), '--p-border': norm(S.colors['panel.border']) || mix(c('editor.background'), c('editor.foreground'), 0.16),
+      '--p-title-border': norm(S.colors['titleBar.border']) || borderFallback,
+      '--p-cmd-bg': c('commandCenter.background'), '--p-cmd-fg': c('commandCenter.foreground'),
+      '--p-cmd-border': norm(S.colors['commandCenter.border']) || borderFallback,
+      '--p-chat-bubble': c('chat.requestBubbleBackground'), '--p-chat-slash-bg': c('chat.slashCommandBackground'),
+      '--p-chat-slash-fg': c('chat.slashCommandForeground'), '--p-chat-file': c('chat.editedFileForeground'),
+      '--p-chat-add': c('chat.linesAddedForeground'), '--p-chat-rem': c('chat.linesRemovedForeground'),
+      '--p-inline-bg': c('inlineChatInput.background'), '--p-inline-border': norm(S.colors['inlineChatInput.border']) || borderFallback,
+      '--p-panel-bg': c('panel.background'), '--p-border': norm(S.colors['panel.border']) || borderFallback,
       '--p-term-bg': c('terminal.background'), '--p-term-fg': c('terminal.foreground'),
       '--p-accent': c('textLink.foreground'), '--p-badge-bg': c('badge.background'), '--p-badge-fg': c('badge.foreground'),
       '--p-list-sel': c('list.activeSelectionBackground'), '--p-list-sel-fg': c('list.activeSelectionForeground'),
@@ -547,14 +619,34 @@ function clientMain(data) {
     const lines = samples();
     const code = codeBlock(lines);
     if (S.view === 'code') { el.innerHTML = '<div class="wb code-only"><div class="wb-main"><div class="wb-ed">' + code + '</div></div></div>'; return; }
-    const term = ['<span class="in">$</span> forest-ash build', '<span class="ok">✓</span> compiled 42 colors', '<span class="wr">!</span> 1 warning · <span class="er">1 error</span>'].join('\n');
-    el.innerHTML = '<div class="wb">' +
-      '<div class="wb-title"><span class="dots"><i></i><i></i><i></i></span><span class="t">' + esc(S.current.label) + ' — Visual Studio Code</span></div>' +
-      '<div class="wb-main"><div class="wb-act"><i></i><i></i><i></i><i></i></div>' +
-      '<div class="wb-side"><h4>Explorer</h4><ul><li>▾ forest-ash</li><li class="in sel">theme.json</li><li class="in git">palette.js <span class="badge">M</span></li><li class="in">README.md</li><li class="in git">notes.md <span class="badge">U</span></li></ul></div>' +
-      '<div class="wb-ed"><div class="wb-tabs"><span class="on">palette.js</span><span>theme.json</span><span>README.md</span></div>' + code + '</div></div>' +
-      '<div class="wb-panel"><div class="ph"><span class="on">Terminal</span><span>Problems</span><span>Output</span></div><div class="term">' + term + '</div></div>' +
-      '<div class="wb-status"><span>⎇ main</span><span>0 ↓ 1 ↑</span><span class="sp">Ln 3, Col 14</span><span>UTF-8</span><span>' + esc({ javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', json: 'JSON', markdown: 'Markdown', terminal: 'Shell' }[S.sample]) + '</span></div></div>';
+    const showChat = S.view === 'workbench-chat';
+    const actIcons = [
+      '<span class="wb-act-ic on" title="Explorer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6l2 2h8v14H4z"/></svg></span>',
+      '<span class="wb-act-ic" title="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>',
+      '<span class="wb-act-ic" title="Source Control"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7M18 8.5c0 4-4 5-12 5"/></svg><span class="wb-act-badge">2</span></span>',
+      '<span class="wb-act-ic" title="Extensions"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span>',
+    ].join('');
+    const chatPane = showChat
+      ? '<div class="wb-chat"><div class="wb-chat-hd"><i></i>Agent Chat</div>' +
+        '<div class="wb-chat-body">' +
+        '<div class="wb-bubble"><span class="wb-slash">/polish</span>Tune 2026 shell borders &amp; contrast</div>' +
+        '<div class="wb-agent"><span>Updated layered tokens &amp; verified WCAG AA/AAA ratios.</span>' +
+        '<div class="wb-edit-chip"><span class="fn">theme.json</span><span><span class="add">+24</span> <span class="rem">-6</span></span></div>' +
+        '<div class="wb-edit-chip"><span class="fn">palette.js</span><span><span class="add">+8</span> <span class="rem">-2</span></span></div></div></div>' +
+        '<div class="wb-chat-in">Ask Agent or type /…</div></div>'
+      : '';
+    const term = ['<span class="dot-ok"></span><span class="in">$</span> forest-ash verify --2026', '<span class="ok">✓</span> 717 workbench &amp; shell tokens passed', '<span class="wr">!</span> 0 contrast errors · <span class="er">0 invalid</span>'].join('\n');
+    const langName = { javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', json: 'JSON', markdown: 'Markdown', terminal: 'Shell' }[S.sample];
+    el.innerHTML = '<div class="wb' + (showChat ? ' with-chat' : '') + '">' +
+      '<div class="wb-title"><div class="t-left"><span class="dots"><i></i><i></i><i></i></span><span class="nav-arr">← →</span></div>' +
+      '<div class="wb-cmd">⌕ ' + esc(S.current.label) + ' — Search or run command</div>' +
+      '<div class="wb-layout-btns"><i class="on" title="Primary Side Bar"></i><i class="on" title="Panel"></i><i class="' + (showChat ? 'on' : '') + '" title="AI Chat Side Bar"></i></div></div>' +
+      '<div class="wb-main"><div class="wb-act">' + actIcons + '</div>' +
+      '<div class="wb-side"><h4>Explorer</h4><ul><li>▾ forest-ash</li><li class="in sel">palette.js</li><li class="in git">theme.json <span class="badge">M</span></li><li class="in">shell.css</li><li class="in git">2026.md <span class="badge">U</span></li></ul></div>' +
+      '<div class="wb-ed"><div class="wb-tabs"><span class="on">palette.js</span><span>theme.json</span></div>' +
+      '<div class="wb-crumb">src › themes › <b>palette.js</b> › <span class="bmatch">applyTheme()</span></div>' + code + '</div>' + chatPane + '</div>' +
+      '<div class="wb-panel"><div class="ph"><span class="on">Terminal</span><span>Problems<span class="pbadge">0</span></span><span>Output</span></div><div class="term">' + term + '</div></div>' +
+      '<div class="wb-status"><span class="remote">⎇ main</span><span>0 ↓ 1 ↑</span><span>✓ 2026 UI</span><span class="sp">Ln 3, Col 14</span><span>UTF-8</span><span>' + esc(langName) + '</span></div></div>';
   }
 
   /* ── header + footer ── */
@@ -584,7 +676,8 @@ function clientMain(data) {
       ['Types', syn('type'), bg, 4.5, ['syntax', 'type']], ['Variables', syn('variable'), bg, 4.5, ['syntax', 'variable']],
       ['Comments', syn('comment'), bg, 3, ['syntax', 'comment']],
       ['Line numbers', col('editorLineNumber.foreground'), bg, 3, ['colors', 'editorLineNumber.foreground']],
-      ['Active line number', col('editorLineNumber.activeForeground'), col('editor.lineHighlightBackground').length === 7 ? bg : bg, 4.5, ['colors', 'editorLineNumber.activeForeground']],
+      ['Active line number', col('editorLineNumber.activeForeground'), bg, 4.5, ['colors', 'editorLineNumber.activeForeground']],
+      ['Command Center', col('commandCenter.foreground'), col('commandCenter.background'), 4.5, ['colors', 'commandCenter.foreground']],
       ['Side bar text', col('sideBar.foreground'), col('sideBar.background'), 4.5, ['colors', 'sideBar.foreground']],
       ['Active tab', col('tab.activeForeground'), col('tab.activeBackground'), 4.5, ['colors', 'tab.activeForeground']],
       ['Inactive tab', col('tab.inactiveForeground'), col('tab.inactiveBackground'), 4.5, ['colors', 'tab.inactiveForeground']],
@@ -891,7 +984,8 @@ function clientMain(data) {
 
   if (!S.themes.length) { $('#list').innerHTML = '<div class="empty">No themes were found.</div>'; return; }
   if (window.innerWidth <= 760) { S.view = 'code'; S.size = 11; }
-  loadTheme(S.themes[0]); renderAll();
+  const startTheme = (data.initialTheme && S.themes.find(t => t.label === data.initialTheme)) || S.themes[0];
+  loadTheme(startTheme); renderAll();
 }
 
 /* ─────────────────────────────── page shell ─────────────────────────────── */
@@ -912,7 +1006,7 @@ function buildThemeStudioHtml(themes, favorites = [], recent = [], options = {})
     .replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
     .replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
   const nonce = options.nonce || crypto.randomBytes(16).toString('hex');
-  const data = { themes: list, favorites: [...favorites], recent: [...recent] };
+  const data = { themes: list, favorites: [...favorites], recent: [...recent], initialTheme: options.initialTheme || null };
 
   const matrices = {
     protanopia: '0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0',
@@ -972,7 +1066,7 @@ function buildThemeStudioHtml(themes, favorites = [], recent = [], options = {})
       <div class="stage-head">
         <div><h1 id="title">Theme preview</h1><p id="mood"></p></div>
         <div class="stage-tools">
-          <div class="seg" role="group" aria-label="Preview layout"><button data-view="workbench" aria-pressed="true">Workbench</button><button data-view="code" aria-pressed="false">Code only</button></div>
+          <div class="seg" role="group" aria-label="Preview layout"><button data-view="workbench-chat" aria-pressed="true">2026 + AI</button><button data-view="workbench" aria-pressed="false">Workbench</button><button data-view="code" aria-pressed="false">Code only</button></div>
           <select id="sample" class="field" style="width:auto" aria-label="Preview language">
             <option value="javascript">JavaScript</option><option value="typescript">TypeScript</option><option value="python">Python</option>
             <option value="json">JSON</option><option value="markdown">Markdown</option><option value="terminal">Terminal</option>

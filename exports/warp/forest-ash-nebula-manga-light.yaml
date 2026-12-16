@@ -1,29 +1,29 @@
 # Forest Ash Theme — Warp Terminal
-# Generated: 2026-07-19
+# Generated: 2026-12-16
 # Usage: save as  ~/.warp/themes/forest-ash.yaml
 #        then in Warp: Settings → Appearance → Themes → forest-ash
 
 name: "Forest Ash Nebula Manga Light"
-accent: "#252B4B"
+accent: "#3B4699"
 background: "#F6F6F9"
-foreground: "#252B4B"
+foreground: "#242A48"
 details: "lighter"
 terminal_colors:
   normal:
-    black:   "#B40D4E"
-    red:     "#A63A66"
-    green:   "#1F4D04"
-    yellow:  "#A38D33"
-    blue:    "#3C5B9A"
-    magenta: "#68469B"
-    cyan:    "#41788B"
-    white:   "#133C22"
+    black:   "#353C42"
+    red:     "#AE345F"
+    green:   "#287250"
+    yellow:  "#886914"
+    blue:    "#30528F"
+    magenta: "#654096"
+    cyan:    "#276A7E"
+    white:   "#5A636B"
   bright:
-    black:   "#BD514C"
-    red:     "#C94078"
-    green:   "#D34872"
-    yellow:  "#CCAE33"
-    blue:    "#416BC3"
-    magenta: "#8055BE"
-    cyan:    "#479CB8"
-    white:   "#BB067F"
+    black:   "#5C666E"
+    red:     "#A42451"
+    green:   "#1B6643"
+    yellow:  "#785B0A"
+    blue:    "#214584"
+    magenta: "#582F8E"
+    cyan:    "#1A5D72"
+    white:   "#454E56"
